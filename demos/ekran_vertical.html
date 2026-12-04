@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: #F6EFE2;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: #5E1A3B;
+  }
+  #stage {
+    position: relative; width: 1280px; height: 720px; overflow: hidden;
+    background: #F6EFE2;
+  }
+
+  /* PLANE 1 & 2: Multi-Plane Papercraft Classroom Studio (moves in subtle parallax!) */
+  #bg-world {
+    position: absolute; left: -60px; top: 0; width: 1400px; height: 720px; z-index: 5;
+    will-change: transform;
+  }
+
+  /* PLANE 3: Chroma-Keyed Transparent Google Flow Character (dual crossfade + physical shadow!) */
+  #char-rig {
+    position: absolute; left: 0; top: 0; width: 1280px; height: 720px; z-index: 25;
+    transform-origin: 50% 44%;
+    filter: drop-shadow(10px 14px 12px rgba(68, 38, 28, 0.22));
+    will-change: transform;
+  }
+  .char-layer {
+    position: absolute; inset: 0; width: 1280px; height: 720px;
+  }
+  .char-layer img {
+    width: 1280px; height: 720px; object-fit: contain; display: block;
+  }
+
+  /* PLANE 4: Foreground Layered Paper Flowers (IN FRONT OF CHARACTER for true 3D diorama depth!) */
+  #fg-garden {
+    position: absolute; left: -40px; top: 0; width: 1360px; height: 720px; z-index: 35;
+    pointer-events: none;
+    filter: drop-shadow(6px 10px 8px rgba(64, 34, 24, 0.22));
+  }
+
+  /* Shadow-box vignette & cardstock grain */
+  #shadowbox {
+    position: absolute; inset: 0; z-index: 80; pointer-events: none;
+    box-shadow: inset 0 0 60px rgba(68, 38, 28, 0.22);
+    border: 12px solid #EFE4D3;
+  }
+  #grain {
+    position: absolute; inset: 0; z-index: 90; pointer-events: none;
+    opacity: 0.065; mix-blend-mode: multiply;
+  }
+
+  /* Top-left Channel Watermark */
+  #channel-pill {
+    position: absolute; top: 24px; left: 28px; z-index: 70;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255, 250, 242, 0.94);
+    padding: 8px 16px 8px 10px; border-radius: 12px;
+    border: 2px dashed #CBB092;
+    box-shadow: 4px 6px 0 rgba(94, 26, 59, 0.14);
+  }
+  #channel-pill img { width: 32px; height: 32px; border-radius: 8px; }
+  #channel-pill .ct1 { font-size: 14px; font-weight: 800; color: #5E1A3B; }
+  #channel-pill .ct2 { font-size: 11px; color: #7C5E52; font-weight: 600; }
+
+  /* Intro Hanging Cardboard Title Sign (top-right, never overlaps centered character!) */
+  #intro-sign {
+    position: absolute; right: 44px; top: 54px; width: 390px; z-index: 42;
+    transform-origin: 50% 0%;
+  }
+  .str-l, .str-r { position: absolute; top: -72px; width: 3px; height: 86px; background: #B89676; }
+  .str-l { left: 54px; } .str-r { right: 54px; }
+  .sign-card {
+    position: relative; background: #FFFDF8;
+    border-radius: 18px; padding: 24px 26px;
+    border: 3.5px solid #E5D4BE;
+    box-shadow: 0 11px 0 #DFCBB2, 0 20px 28px rgba(72,42,32,0.22);
+  }
+  .brad {
+    position: absolute; width: 12px; height: 12px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #FCE2A6, #C98B42);
+    box-shadow: 1px 2px 3px rgba(0,0,0,0.3);
+  }
+  .sign-kicker {
+    display: inline-block; background: #9DB277; color: #FFFDF8;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 1.3px;
+    padding: 5px 12px; border-radius: 6px; margin-bottom: 10px;
+  }
+  .sign-h1 { font-family: Georgia, serif; font-size: 35px; line-height: 1.14; color: #5E1A3B; margin-bottom: 8px; }
+  .sign-p { font-size: 15px; color: #674F58; line-height: 1.4; }
+
+  /* 3 Cardboard Pull-Tab Steps (right half during split stage) */
+  #tabs-stage {
+    position: absolute; right: 44px; top: 84px; width: 610px; height: 500px; z-index: 42;
+    display: flex; flex-direction: column; justify-content: center; gap: 22px;
+  }
+  .pull-tab {
+    position: relative; display: flex; align-items: center; gap: 20px;
+    padding: 20px 26px 20px 22px; border-radius: 18px 8px 8px 18px;
+    box-shadow: 0 8px 0 rgba(72,42,32,0.14), 8px 14px 20px rgba(72,42,32,0.2);
+    transform-origin: right center; opacity: 0;
+  }
+  .pull-tab .tab-ear {
+    position: absolute; right: -26px; top: 50%; transform: translateY(-50%);
+    width: 28px; height: 54px; border-radius: 0 12px 12px 0;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 4px 5px 8px rgba(72,42,32,0.18);
+  }
+  .pull-tab .tab-ear::after {
+    content: ""; width: 10px; height: 10px; border-radius: 50%;
+    background: #F6EFE4; box-shadow: inset 1px 1px 2px rgba(0,0,0,0.25);
+  }
+  .tab-badge {
+    width: 78px; height: 78px; flex-shrink: 0; border-radius: 50%;
+    background: #FFFDF8; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 5px 0 rgba(72,42,32,0.15), 2px 6px 10px rgba(72,42,32,0.18);
+  }
+  .tab-num { font-size: 12.5px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; margin-bottom: 3px; }
+  .tab-title { font-family: Georgia, serif; font-size: 26px; font-weight: 700; color: #5E1A3B; margin-bottom: 4px; }
+  .tab-sub { font-size: 15.5px; color: #553F48; line-height: 1.34; }
+
+  /* Outro Pop-Up Diorama */
+  #outro-diorama {
+    position: absolute; inset: 0; z-index: 60;
+    background: radial-gradient(circle at 50% 45%, #FFFBF5 0%, #F4EBDD 65%, #EAE0EF 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+  }
+  .popup-card {
+    background: #FFFDF8; padding: 36px 56px; border-radius: 26px;
+    border: 4px solid #E5D4BE;
+    box-shadow: 0 14px 0 #DFCBB2, 0 26px 40px rgba(72,42,32,0.22);
+    text-align: center;
+  }
+  .popup-card img {
+    width: 200px; height: 200px; border-radius: 24px; margin-bottom: 18px;
+    filter: drop-shadow(0 8px 12px rgba(72,42,32,0.18));
+  }
+  .popup-quote { font-family: Georgia, serif; font-size: 35px; font-weight: 700; color: #5E1A3B; line-height: 1.25; margin-bottom: 14px; }
+  .popup-ribbon {
+    display: inline-block; background: #9DB277; color: #FFFDF8;
+    font-size: 16px; font-weight: 800; padding: 8px 22px; border-radius: 8px;
+    box-shadow: 3px 4px 0 rgba(72,42,32,0.18);
+  }
+
+  /* Word-Synced Paper-Strip Captions */
+  #caption-strip {
+    position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+    z-index: 75; max-width: 980px; text-align: center;
+  }
+  #caption-inner {
+    display: inline-block; background: rgba(255, 253, 247, 0.96);
+    border: 2.5px solid #D9C3A9; border-radius: 12px;
+    padding: 11px 24px; box-shadow: 4px 6px 0 rgba(72,42,32,0.20);
+    font-size: 21px; font-weight: 700; color: #8A737C;
+  }
+  #caption-inner .w-active { color: #5E1A3B; background: #FCE6D2; padding: 1px 6px; border-radius: 5px; }
+  #caption-inner .w-past { color: #5E1A3B; }
+</style>
+
+<style id="vertical">
+html, body, #stage { width:1080px !important; height:1920px !important; }
+body { background:#EFE4D3; }
+#stage { background: linear-gradient(180deg,#F3E8D8 0%,#EADBC4 100%) !important; }
+#clip { position:absolute; left:0; top:0; width:1080px; height:1110px; overflow:hidden; z-index:5;
+        box-shadow: 0 14px 0 #D9C3A3, 0 26px 40px rgba(72,42,32,.28); }
+#scene { position:absolute; left:-439px; top:0; width:1280px; height:720px; transform-origin:0 0; transform:scale(1.54); }
+#shadowbox { border-width:0 !important; }
+#channel-pill { top:34px !important; left:34px !important; transform:scale(1.35); transform-origin:0 0; }
+/* alt panel */
+#intro-sign { left:60px !important; right:auto !important; top:1190px !important; width:960px !important; }
+.str-l,.str-r { display:none; }
+.sign-card { padding:42px 48px !important; }
+.sign-kicker { font-size:20px !important; padding:8px 18px !important; margin-bottom:18px !important; }
+.sign-h1 { font-size:68px !important; margin-bottom:16px !important; }
+.sign-p { font-size:31px !important; }
+#tabs-stage { left:60px !important; right:auto !important; top:1150px !important; width:930px !important; height:600px !important; gap:20px !important; }
+.pull-tab { padding:20px 28px 20px 22px !important; gap:24px !important; }
+.tab-badge { width:104px !important; height:104px !important; }
+.tab-badge svg { width:70px; height:70px; }
+.tab-num { font-size:19px !important; }
+.tab-title { font-size:37px !important; }
+.tab-sub { font-size:25px !important; }
+.pull-tab .tab-ear { right:-28px !important; }
+/* altyazı: sahnenin alt kenarına, Reels arayüzünün üstünde */
+#caption-strip { bottom:auto !important; top:930px !important; max-width:980px !important; z-index:75; }
+#caption-inner { font-size:42px !important; padding:16px 30px !important; border-radius:18px !important; line-height:1.3; }
+/* outro */
+.popup-card { padding:60px 70px !important; width:900px; }
+.popup-card img { width:320px !important; height:320px !important; margin-bottom:30px !important; }
+.popup-quote { font-size:58px !important; margin-bottom:28px !important; }
+.popup-ribbon { font-size:28px !important; padding:12px 28px !important; }
+#grain { width:1080px; height:1920px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- PLANE 1 & 2: HANDCRAFTED PAPERCRAFT CLASSROOM & GARDEN STUDIO -->
+  <svg id="bg-world" viewBox="0 0 1400 720">
+    <defs>
+      <filter id="pShadow" x="-15%" y="-15%" width="135%" height="135%">
+        <feDropShadow dx="4" dy="7" stdDeviation="4.5" flood-color="#482A20" flood-opacity="0.22"/>
+      </filter>
+      <linearGradient id="wallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FAF4E8"/>
+        <stop offset="55%" stop-color="#F5ECDC"/>
+        <stop offset="100%" stop-color="#EFE4D3"/>
+      </linearGradient>
+      <linearGradient id="sunBeam" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#FFF5D6" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Warm Cream Cardstock Wall & Kraft Wooden Floor -->
+    <rect x="0" y="0" width="1400" height="585" fill="url(#wallGrad)"/>
+    <rect x="0" y="585" width="1400" height="135" fill="#DFC3A1"/>
+    <line x1="0" y1="585" x2="1400" y2="585" stroke="#C8A57E" stroke-width="4"/>
+    <!-- Subtle floorboard seams -->
+    <line x1="180" y1="585" x2="90" y2="720" stroke="#CDA984" stroke-width="2" opacity="0.6"/>
+    <line x1="480" y1="585" x2="430" y2="720" stroke="#CDA984" stroke-width="2" opacity="0.6"/>
+    <line x1="880" y1="585" x2="930" y2="720" stroke="#CDA984" stroke-width="2" opacity="0.6"/>
+    <line x1="1180" y1="585" x2="1270" y2="720" stroke="#CDA984" stroke-width="2" opacity="0.6"/>
+
+    <!-- Left Bookshelf Diorama -->
+    <g filter="url(#pShadow)">
+      <rect x="78" y="210" width="196" height="375" rx="8" fill="#D4B08A"/>
+      <rect x="94" y="232" width="164" height="72" fill="#B89069"/>
+      <rect x="94" y="324" width="164" height="72" fill="#B89069"/>
+      <rect x="94" y="416" width="164" height="72" fill="#B89069"/>
+      <!-- Pastel paper books -->
+      <rect x="104" y="246" width="22" height="58" rx="3" fill="#E38A88"/>
+      <rect x="130" y="254" width="18" height="50" rx="3" fill="#9DB277"/>
+      <rect x="152" y="242" width="24" height="62" rx="3" fill="#BFA0D6"/>
+      <rect x="182" y="250" width="20" height="54" rx="3" fill="#F2A679"/>
+      <rect x="106" y="338" width="24" height="58" rx="3" fill="#F2A679"/>
+      <rect x="134" y="346" width="20" height="50" rx="3" fill="#6F3753"/>
+      <rect x="160" y="336" width="22" height="60" rx="3" fill="#9DB277"/>
+      <rect x="190" y="344" width="26" height="52" rx="3" fill="#E38A88"/>
+      <!-- Little potted paper plant on top of shelf -->
+      <path d="M148,210 L198,210 L190,168 L156,168 Z" fill="#C97E5D"/>
+      <path d="M173,168 Q144,132 158,108 Q176,126 174,168" fill="#9DB277"/>
+      <path d="M173,168 Q204,130 190,104 Q170,126 172,168" fill="#7D9658"/>
+    </g>
+
+    <!-- Framed Botanical Poster -->
+    <g filter="url(#pShadow)">
+      <rect x="330" y="168" width="118" height="148" rx="8" fill="#F3B99E"/>
+      <rect x="344" y="182" width="90" height="120" rx="4" fill="#FFFBF3"/>
+      <circle cx="389" cy="228" r="18" fill="#F2A679" opacity="0.85"/>
+      <circle cx="372" cy="238" r="13" fill="#E38A88" opacity="0.85"/>
+      <circle cx="406" cy="238" r="13" fill="#BFA0D6" opacity="0.85"/>
+      <path d="M389,246 L389,282" stroke="#7D9658" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Right Cutout Classroom Window with Sliding Paper Clouds! -->
+    <g filter="url(#pShadow)">
+      <rect x="920" y="106" width="320" height="260" rx="10" fill="#BBD9E6"/>
+      <clipPath id="winClip"><rect x="920" y="106" width="320" height="260" rx="10"/></clipPath>
+      <g clip-path="url(#winClip)">
+        <g id="cloud-1"><path d="M0,26 Q18,0 44,12 Q66,-6 88,16 Q108,12 108,32 L0,32 Z" fill="#FFFDF8"/></g>
+        <g id="cloud-2"><path d="M0,22 Q14,2 34,10 Q52,-4 70,14 Q86,10 86,26 L0,26 Z" fill="#FFFDF8" opacity="0.88"/></g>
+        <!-- Layered paper hills & tree outside window -->
+        <path d="M920,366 Q1020,285 1130,320 Q1200,340 1240,305 L1240,366 Z" fill="#9DB277"/>
+        <rect x="1158" y="235" width="18" height="90" fill="#9E7454"/>
+        <circle cx="1167" cy="215" r="46" fill="#7D9658"/>
+        <circle cx="1135" cy="232" r="32" fill="#9DB277"/>
+      </g>
+      <!-- Window frame cutout -->
+      <path d="M904,90 H1256 V382 H904 Z M924,110 V362 H1236 V110 Z" fill="#EFE2CE" fill-rule="evenodd"/>
+      <rect x="1074" y="108" width="12" height="256" fill="#EFE2CE"/>
+      <rect x="922" y="230" width="316" height="12" fill="#EFE2CE"/>
+      <rect x="894" y="82" width="372" height="16" rx="5" fill="#E9A984"/>
+    </g>
+
+    <!-- Soft diagonal sunlight from window -->
+    <polygon points="920,106 1240,106 860,720 480,720" fill="url(#sunBeam)"/>
+  </svg>
+
+  <!-- PLANE 3: CHROMA-KEYED TRANSPARENT GOOGLE FLOW CHARACTER -->
+  <div id="char-rig">
+    <div id="char-base" class="char-layer"><img id="img-base" src="" alt="" /></div>
+    <div id="char-top" class="char-layer" style="opacity:0;"><img id="img-top" src="" alt="" /></div>
+  </div>
+
+  <!-- PLANE 4: FOREGROUND LAYERED REHBERLİK BAHÇESİ PAPER FLOWERS (DEPTH OCCLUDERS!) -->
+  <svg id="fg-garden" viewBox="0 0 1360 720">
+    <!-- Bottom-left flower cluster -->
+    <g id="fg-left" transform="translate(24, 575)">
+      <path d="M-20,145 Q45,55 155,95 Q85,160 -20,145 Z" fill="#9DB277"/>
+      <path d="M35,148 Q125,75 230,130 Q140,170 35,148 Z" fill="#7D9658"/>
+      <!-- Peach & Rose paper blossoms -->
+      <g transform="translate(55, 58) rotate(-12)">
+        <ellipse cx="0" cy="-16" rx="14" ry="20" fill="#F2A679"/>
+        <ellipse cx="-16" cy="-4" rx="14" ry="18" transform="rotate(-32 -16 -4)" fill="#F6BE98"/>
+        <ellipse cx="16" cy="-4" rx="14" ry="18" transform="rotate(32 16 -4)" fill="#E38A88"/>
+        <circle cx="0" cy="-2" r="9" fill="#F5C04A"/>
+      </g>
+      <g transform="translate(132, 92) rotate(14)">
+        <ellipse cx="0" cy="-14" rx="12" ry="17" fill="#BFA0D6"/>
+        <ellipse cx="-14" cy="-2" rx="12" ry="15" transform="rotate(-30 -14 -2)" fill="#D3B9E5"/>
+        <ellipse cx="14" cy="-2" rx="12" ry="15" transform="rotate(30 14 -2)" fill="#E38A88"/>
+        <circle cx="0" cy="-1" r="7.5" fill="#F5C04A"/>
+      </g>
+    </g>
+    <!-- Bottom-right flower cluster -->
+    <g id="fg-right" transform="translate(1070, 570)">
+      <path d="M280,150 Q210,55 100,98 Q180,165 280,150 Z" fill="#9DB277"/>
+      <path d="M225,152 Q135,78 30,132 Q125,175 225,152 Z" fill="#7D9658"/>
+      <g transform="translate(210, 58) rotate(12)">
+        <ellipse cx="0" cy="-16" rx="14" ry="20" fill="#BFA0D6"/>
+        <ellipse cx="-16" cy="-4" rx="14" ry="18" transform="rotate(-32 -16 -4)" fill="#F2A679"/>
+        <ellipse cx="16" cy="-4" rx="14" ry="18" transform="rotate(32 16 -4)" fill="#E38A88"/>
+        <circle cx="0" cy="-2" r="9" fill="#F5C04A"/>
+      </g>
+      <g transform="translate(128, 96) rotate(-14)">
+        <ellipse cx="0" cy="-14" rx="12" ry="17" fill="#F2A679"/>
+        <ellipse cx="-14" cy="-2" rx="12" ry="15" transform="rotate(-30 -14 -2)" fill="#E38A88"/>
+        <ellipse cx="14" cy="-2" rx="12" ry="15" transform="rotate(30 14 -2)" fill="#F6BE98"/>
+        <circle cx="0" cy="-1" r="7.5" fill="#F5C04A"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Channel Watermark -->
+  <div id="channel-pill">
+    <img src="assets/logo.png" alt="Logo" />
+    <div>
+      <div class="ct1">Rehberlik Bahçesi</div>
+      <div class="ct2">Veli &amp; Öğretmen Rehberi</div>
+    </div>
+  </div>
+
+  <!-- Intro Hanging Cardboard Sign -->
+  <div id="intro-sign">
+    <div class="str-l"></div>
+    <div class="str-r"></div>
+    <div class="sign-card">
+      <div class="brad" style="top:12px;left:50px;"></div>
+      <div class="brad" style="top:12px;right:50px;"></div>
+      <div class="sign-kicker">EKRAN SÜRESİ • REHBERLİK</div>
+      <div class="sign-h1">Krizsiz Ekran<br/>Kapatma: 3 Adım</div>
+      <div class="sign-p">Çocuğu zorlamadan, bağ kurarak ekranı kapatmanın sakin yolu.</div>
+    </div>
+  </div>
+
+  <!-- 3 Cardboard Pull-Tab Steps -->
+  <div id="tabs-stage">
+    <div class="pull-tab" id="tab1" style="background:#FCE5D0;border:3px solid #E9BE98;">
+      <div class="tab-ear" style="background:#F2A679;"></div>
+      <div class="tab-badge">
+        <svg width="54" height="54" viewBox="0 0 54 54">
+          <circle cx="27" cy="27" r="21" fill="#FFF7EE" stroke="#C96A50" stroke-width="3.2"/>
+          <line x1="27" y1="27" x2="27" y2="14" stroke="#5E1A3B" stroke-width="3.2" stroke-linecap="round"/>
+          <line id="clock-hand" x1="27" y1="27" x2="37" y2="27" stroke="#E38A88" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="27" cy="27" r="3.5" fill="#5E1A3B"/>
+        </svg>
+      </div>
+      <div>
+        <div class="tab-num" style="color:#A6522C;">ADIM 01 • HAZIRLIK</div>
+        <div class="tab-title">5 Dakika Önce Haber Ver</div>
+        <div class="tab-sub">Ani kapatmak yerine “5 dakika sonra bitiyor” diyerek geçişe hazırlayın.</div>
+      </div>
+    </div>
+
+    <div class="pull-tab" id="tab2" style="background:#EFE2F6;border:3px solid #D4B9E6;">
+      <div class="tab-ear" style="background:#BFA0D6;"></div>
+      <div class="tab-badge">
+        <svg width="54" height="54" viewBox="0 0 54 54">
+          <rect x="11" y="13" width="32" height="24" rx="5" fill="#D8C2E8" stroke="#5E1A3B" stroke-width="2.6"/>
+          <path d="M27 32 C27 32 19 26 19 21 C19 18.5 21 17 23.2 17 C24.8 17 26.2 18 27 19.5 C27.8 18 29.2 17 30.8 17 C33 17 35 18.5 35 21 C35 26 27 32 27 32 Z" fill="#E38A88"/>
+          <line x1="22" y1="42" x2="32" y2="42" stroke="#5E1A3B" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="tab-num" style="color:#7A4999;">ADIM 02 • BAĞ KUR</div>
+        <div class="tab-title">Birlikte Kapat</div>
+        <div class="tab-sub">İzlediği şeye kısaca ilgi gösterip kapatma düğmesine onunla birlikte basın.</div>
+      </div>
+    </div>
+
+    <div class="pull-tab" id="tab3" style="background:#E8F1DC;border:3px solid #BDD19F;">
+      <div class="tab-ear" style="background:#9DB277;"></div>
+      <div class="tab-badge">
+        <svg id="play-flower" width="54" height="54" viewBox="0 0 54 54">
+          <ellipse cx="27" cy="17" rx="8" ry="11" fill="#F2A679"/>
+          <ellipse cx="18" cy="28" rx="9" ry="7" transform="rotate(-25 18 28)" fill="#E38A88"/>
+          <ellipse cx="36" cy="28" rx="9" ry="7" transform="rotate(25 36 28)" fill="#BFA0D6"/>
+          <circle cx="27" cy="26" r="6" fill="#F5C04A"/>
+          <path d="M27 32 L27 47" stroke="#6B8245" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="tab-num" style="color:#4E6B2F;">ADIM 03 • YENİ ODAK</div>
+        <div class="tab-title">Yerine Küçük Bir Oyun Koy</div>
+        <div class="tab-sub">Boşluk bırakmak yerine hemen 5 dakikalık eğlenceli bir etkinlik başlatın.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outro Pop-Up Diorama -->
+  <div id="outro-diorama">
+    <div class="popup-card" id="popup-box">
+      <img src="assets/logo.png" alt="Rehberlik Bahçesi" />
+      <div class="popup-quote">“Sevgiyle konulan net sınırlar,<br/>çocuğa güven verir.”</div>
+      <div class="popup-ribbon">Rehberlik Bahçesi • Abone Olmayı Unutmayın</div>
+    </div>
+  </div>
+
+  <!-- Word-Synced Captions -->
+  <div id="caption-strip"><div id="caption-inner"></div></div>
+  <div id="shadowbox"></div>
+
+  <svg id="grain" width="1280" height="720">
+    <filter id="cardNoise"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/></filter>
+    <rect width="1280" height="720" filter="url(#cardNoise)"/>
+  </svg>
+</div>
+
+<script>
+let TL = null;
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function easeInOutCubic(x) {
+  x = clamp(x, 0, 1);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+function easeOutBack(x) {
+  x = clamp(x, 0, 1);
+  const c1 = 1.75, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+
+window.initScene = function(tl) { TL = tl; };
+
+function updateCaptions(t) {
+  const box = document.getElementById('caption-inner');
+  if (!TL) return;
+  let activeSeg = null;
+  for (const s of TL.segments) {
+    if (t >= s.start - 0.12 && t <= s.end + 0.30) { activeSeg = s; break; }
+  }
+  if (!activeSeg) { box.style.opacity = 0; return; }
+  box.style.opacity = 1;
+  const words = activeSeg.words;
+  let curIdx = 0;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].start) curIdx = i;
+  }
+  const chunkSize = 10;
+  const chunkStart = Math.floor(curIdx / chunkSize) * chunkSize;
+  const slice = words.slice(chunkStart, chunkStart + chunkSize);
+  box.innerHTML = slice.map(w => {
+    if (t >= w.start && t <= w.end + 0.1) return `<span class="w-active">${w.text}</span>`;
+    if (t > w.end + 0.1) return `<span class="w-past">${w.text}</span>`;
+    return `<span>${w.text}</span>`;
+  }).join(' ');
+}
+
+window.renderFrame = function(t, baseUri, topUri, topAlpha) {
+  if (!TL) return;
+  const segStep1 = TL.segments[2];
+  const segStep2 = TL.segments[3];
+  const segStep3 = TL.segments[4];
+  const segOutro = TL.segments[5];
+
+  // Smooth director choreography:
+  // 0..Step1: Center (0px) -> Step1..Outro: Smooth glide to Left (-310px) -> Outro: Smooth return to Center + gentle 1.07x empathic push-in!
+  const splitIn = easeInOutCubic((t - (segStep1.start - 0.85)) / 0.9);
+  const splitOut = 1 - easeInOutCubic((t - (segOutro.start - 0.8)) / 0.85);
+  const splitP = Math.min(splitIn, splitOut);
+  const outroZoom = easeInOutCubic((t - (segOutro.start - 0.4)) / 1.2);
+
+  const charX = 0;
+  const charScale = 1.0 + 0.03 * splitP + 0.07 * outroZoom;
+  document.getElementById('char-rig').style.transform = `translateX(${charX.toFixed(1)}px) scale(${charScale.toFixed(3)})`;
+
+  // Parallax background & foreground motion!
+  const bgX = 0;
+  const bgScale = 1.0 + 0.035 * outroZoom;
+  document.getElementById('bg-world').style.transform = `translateX(${bgX.toFixed(1)}px) scale(${bgScale.toFixed(3)})`;
+
+  // Sliding paper clouds outside window
+  const c1 = 930 + ((t * 11) % 280);
+  const c2 = 1040 + ((t * 7) % 240);
+  document.getElementById('cloud-1').setAttribute('transform', `translate(${c1.toFixed(1)}, 142)`);
+  document.getElementById('cloud-2').setAttribute('transform', `translate(${c2.toFixed(1)}, 196)`);
+
+  // Foreground paper flowers gentle sway + parallax
+  const fgX = 0;
+  document.getElementById('fg-garden').style.transform = `translateX(${fgX.toFixed(1)}px)`;
+  document.getElementById('fg-left').setAttribute('transform', `translate(24, 575) rotate(${(Math.sin(t * 1.6) * 2.2).toFixed(2)})`);
+  document.getElementById('fg-right').setAttribute('transform', `translate(1070, 570) rotate(${(Math.cos(t * 1.5) * 2.0).toFixed(2)})`);
+
+  // Dual-layer transparent character crossfade
+  document.getElementById('img-base').src = baseUri;
+  const lTop = document.getElementById('char-top');
+  if (topUri && topAlpha > 0.01) {
+    document.getElementById('img-top').src = topUri;
+    lTop.style.opacity = topAlpha.toFixed(3);
+  } else {
+    lTop.style.opacity = '0';
+  }
+
+  // Intro hanging sign
+  const introEl = document.getElementById('intro-sign');
+  const signDrop = easeOutBack((t - 0.35) / 0.85);
+  const signLift = clamp((segStep1.start - 0.6 - t) / 0.45, 0, 1);
+  const swing = Math.sin(t * 2.4) * (2.2 * Math.exp(-t * 0.25) + 0.5);
+  introEl.style.opacity = signLift;
+  introEl.style.transform = `translateY(${((1 - signDrop) * -280 - (1 - signLift) * 240).toFixed(1)}px) rotate(${swing.toFixed(2)}deg)`;
+
+  // 3 Pull-tab cardboard cards
+  document.getElementById('tabs-stage').style.opacity = clamp((segOutro.start - 0.5 - t) / 0.35, 0, 1);
+  const tabTimes = [segStep1.start, segStep2.start, segStep3.start];
+  ['tab1', 'tab2', 'tab3'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    const p = easeOutBack((t - (tabTimes[i] - 0.15)) / 0.55);
+    const isCurrent = t >= tabTimes[i] - 0.1 && (i === 2 ? t < segOutro.start - 0.3 : t < tabTimes[i + 1] - 0.1);
+    const rot = isCurrent ? Math.sin(t * 3.2 + i) * 0.65 : (i % 2 === 0 ? -0.4 : 0.4);
+    el.style.opacity = t >= tabTimes[i] - 0.15 ? 1 : 0;
+    el.style.transform = `translateX(${((1 - p) * 650).toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${isCurrent ? 1.03 : 0.96})`;
+  });
+
+  document.getElementById('clock-hand').setAttribute('transform', `rotate(${((t * 90) % 360).toFixed(1)} 27 27)`);
+  document.getElementById('play-flower').style.transform = `scale(${(0.92 + Math.sin(t * 3.8) * 0.08).toFixed(2)})`;
+
+  // Outro pop-up logo diorama (after goodbye wave!)
+  const outroEl = document.getElementById('outro-diorama');
+  const logoStart = segOutro.end + 0.55;
+  const outP = easeOutBack((t - logoStart) / 0.65);
+  outroEl.style.opacity = clamp((t - logoStart) / 0.38, 0, 1);
+  document.getElementById('popup-box').style.transform = `scale(${(0.74 + outP * 0.26).toFixed(3)})`;
+
+  updateCaptions(t);
+};
+</script>
+
+<script>
+window.addEventListener('load', () => {
+  const stage = document.getElementById('stage');
+  const clip = document.createElement('div'); clip.id = 'clip';
+  const scene = document.createElement('div'); scene.id = 'scene';
+  clip.appendChild(scene);
+  for (const id of ['bg-world','char-rig','fg-garden']) scene.appendChild(document.getElementById(id));
+  stage.insertBefore(clip, stage.firstChild);
+  const orig = window.renderFrame;
+  window.renderFrame = function(t, a, b, c) {
+    orig(t, a, b, c);
+    const sg = TL.segments, s1 = sg[2].start, so = sg[5].start;
+    const e = x => { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; };
+    const p = Math.min(e((t - (s1 - 0.85)) / 0.9), 1 - e((t - (so - 0.8)) / 0.85));
+    scene.style.left = (-439 - 150 * p) + 'px';
+  };
+  const r = document.querySelector('#grain rect'); r.setAttribute('width',1080); r.setAttribute('height',1920);
+  document.getElementById('grain').setAttribute('width',1080); document.getElementById('grain').setAttribute('height',1920);
+});
+</script>
+</body>
+</html>

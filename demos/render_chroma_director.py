@@ -2,6 +2,7 @@ import json
 import math
 import os
 import subprocess
+import sys
 from playwright.sync_api import sync_playwright
 
 BASE_DIR = "/home/antigravity/ertugrulayg-blip/rehberlikbahcesi/demos"
@@ -75,8 +76,10 @@ def direct_timeline(total_frames: int, fps: int, tl: dict):
 def render():
     timeline_path = os.path.join(BASE_DIR, "audio_multiclip", "timeline.json")
     audio_path = os.path.join(BASE_DIR, "audio_multiclip", "master_audio.m4a")
-    html_path = os.path.join(BASE_DIR, "ekran_chroma_director.html")
-    out_mp4 = os.path.join(BASE_DIR, "rehberlik-bahcesi-final-director.mp4")
+    vertical = len(sys.argv) > 1 and sys.argv[1] == "vertical"
+    html_path = os.path.join(BASE_DIR, "ekran_vertical.html" if vertical else "ekran_chroma_director.html")
+    out_mp4 = os.path.join(BASE_DIR, "rehberlik-bahcesi-reels-dikey.mp4" if vertical else "rehberlik-bahcesi-final-director.mp4")
+    viewport = {"width": 1080, "height": 1920} if vertical else {"width": 1280, "height": 720}
 
     with open(timeline_path, "r", encoding="utf-8") as f:
         tl = json.load(f)
@@ -96,7 +99,7 @@ def render():
     schedule = ["x"] * total_frames  # kareler bake_character.py ile pişirildi
 
     ffmpeg_cmd = [
-        "ffmpeg", "-y",
+        "ffmpeg", "-loglevel", "error", "-y",
         "-f", "image2pipe",
         "-vcodec", "mjpeg",
         "-framerate", str(fps),
@@ -127,7 +130,7 @@ def render():
             headless=True,
             args=["--no-sandbox", "--disable-gpu-sandbox", "--allow-file-access-from-files"],
         )
-        page = browser.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1)
+        page = browser.new_page(viewport=viewport, device_scale_factor=1)
         page.goto(file_url, wait_until="load")
         page.evaluate("(tl) => { window.TIMELINE = tl; window.initScene(tl); }", tl)
 
