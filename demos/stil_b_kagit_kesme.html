@@ -6,28 +6,39 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 1280px; height: 720px; overflow: hidden;
-    background: #F4EBDD;
+    background: #F6EFE4;
     font-family: "Trebuchet MS", "Segoe UI", sans-serif;
     color: #5E1A3B;
   }
   #stage {
     position: relative; width: 1280px; height: 720px; overflow: hidden;
-    background: #F4EBDD;
+    background: #F6EFE4;
   }
   #cardstock-grain {
     position: absolute; inset: 0; z-index: 95; pointer-events: none;
-    opacity: 0.12; mix-blend-mode: multiply;
+    opacity: 0.08; mix-blend-mode: multiply;
   }
   #shadowbox-frame {
     position: absolute; inset: 0; z-index: 80; pointer-events: none;
     box-shadow: inset 0 0 65px rgba(72, 42, 32, 0.24);
     border: 14px solid #EFE4D3;
   }
+
+  /* ORIGINAL STUDIO-PHOTOGRAPHED PAPERCRAFT DIORAMA + PIXEL-LOCKED 12FPS FACE RIG */
+  #diorama-wrap {
+    position: absolute; left: -175px; top: -10px; width: 1320px; height: 740px;
+    transform-origin: 40% 62%;
+  }
   #diorama-svg {
-    position: absolute; inset: 0; width: 1280px; height: 720px; z-index: 15;
+    width: 100%; height: 100%; display: block;
   }
 
-  /* Top-left Craft Tag */
+  /* Layered Torn-Paper Cutout Wall on Right Half */
+  #paper-wall {
+    position: absolute; right: 0; top: 0; width: 670px; height: 720px; z-index: 20;
+    filter: drop-shadow(-14px 4px 14px rgba(70, 42, 32, 0.22));
+  }
+
   #craft-tag {
     position: absolute; top: 28px; left: 34px; z-index: 70;
     display: flex; align-items: center; gap: 10px;
@@ -39,9 +50,8 @@
   #craft-tag .t1 { font-size: 14px; font-weight: 800; color: #5E1A3B; }
   #craft-tag .t2 { font-size: 11px; color: #7E6254; }
 
-  /* Hanging Cardboard Intro Sign */
   #intro-sign {
-    position: absolute; right: 62px; top: 82px; width: 560px; z-index: 35;
+    position: absolute; right: 56px; top: 82px; width: 556px; z-index: 35;
     transform-origin: 50% 0%;
   }
   .string-l, .string-r {
@@ -65,15 +75,11 @@
     padding: 6px 14px; border-radius: 6px; margin-bottom: 14px;
     box-shadow: 2px 3px 0 rgba(72,42,32,0.18);
   }
-  .sign-title {
-    font-family: Georgia, serif; font-size: 48px; line-height: 1.14;
-    color: #5E1A3B; margin-bottom: 14px;
-  }
+  .sign-title { font-family: Georgia, serif; font-size: 48px; line-height: 1.14; color: #5E1A3B; margin-bottom: 14px; }
   .sign-desc { font-size: 19px; color: #674F58; line-height: 1.45; }
 
-  /* Pull-Tab Cardboard Mechanism Cards */
   #tabs-stage {
-    position: absolute; right: 44px; top: 88px; width: 590px; height: 500px; z-index: 35;
+    position: absolute; right: 42px; top: 88px; width: 584px; height: 500px; z-index: 35;
     display: flex; flex-direction: column; justify-content: center; gap: 22px;
   }
   .pull-tab {
@@ -101,7 +107,12 @@
   .tab-title { font-family: Georgia, serif; font-size: 27px; font-weight: 700; color: #5E1A3B; margin-bottom: 4px; }
   .tab-sub { font-size: 15.5px; color: #553F48; line-height: 1.32; }
 
-  /* Outro Pop-Up Paper Diorama */
+  #fg-leaves {
+    position: absolute; inset: 0; width: 1280px; height: 720px; z-index: 45;
+    pointer-events: none;
+    filter: drop-shadow(6px 10px 8px rgba(64, 34, 24, 0.25));
+  }
+
   #outro-diorama {
     position: absolute; inset: 0; z-index: 60;
     background: #F6EFE4;
@@ -118,10 +129,7 @@
     width: 200px; height: 200px; border-radius: 24px; margin-bottom: 18px;
     filter: drop-shadow(0 8px 12px rgba(72,42,32,0.18));
   }
-  .popup-quote {
-    font-family: Georgia, serif; font-size: 36px; font-weight: 700;
-    color: #5E1A3B; line-height: 1.25; margin-bottom: 12px;
-  }
+  .popup-quote { font-family: Georgia, serif; font-size: 36px; font-weight: 700; color: #5E1A3B; line-height: 1.25; margin-bottom: 12px; }
   .popup-ribbon {
     display: inline-block; background: #9DB277; color: #FFFDF8;
     font-size: 16px; font-weight: 800; padding: 8px 22px; border-radius: 8px;
@@ -144,157 +152,72 @@
 </head>
 <body>
 <div id="stage">
-  <!-- MULTI-PLANE PAPERCRAFT DIORAMA + LIVE HINGED PAPER PUPPET COUNSELOR -->
-  <svg id="diorama-svg" viewBox="0 0 1280 720">
-    <defs>
-      <!-- Realistic layered cardstock shadow -->
-      <filter id="paperShadow" x="-15%" y="-15%" width="135%" height="135%">
-        <feDropShadow dx="4" dy="7" stdDeviation="4.5" flood-color="#482A20" flood-opacity="0.24"/>
-      </filter>
-      <filter id="deepShadow" x="-18%" y="-18%" width="140%" height="140%">
-        <feDropShadow dx="7" dy="11" stdDeviation="6.5" flood-color="#482A20" flood-opacity="0.28"/>
-      </filter>
-      <radialGradient id="brassBrad" cx="35%" cy="35%" r="65%">
-        <stop offset="0%" stop-color="#FCE4A8"/>
-        <stop offset="100%" stop-color="#C4843A"/>
-      </radialGradient>
-    </defs>
+  <!-- 100% ORIGINAL PAPERCRAFT DIORAMA + PIXEL-LOCKED 12FPS BLINK & FLIP-CARD LIP-SYNC -->
+  <div id="diorama-wrap">
+    <svg id="diorama-svg" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <!-- Exact directional-lit cardstock skin gradients matching studio photo! -->
+        <linearGradient id="paperSkinMouth" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F2C6A7"/>
+          <stop offset="52%" stop-color="#E5B696"/>
+          <stop offset="100%" stop-color="#D4A180"/>
+        </linearGradient>
+        <linearGradient id="paperSkinEyeL" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F5CCA9"/>
+          <stop offset="100%" stop-color="#E7B998"/>
+        </linearGradient>
+        <linearGradient id="paperSkinEyeR" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E4B392"/>
+          <stop offset="100%" stop-color="#D29F7E"/>
+        </linearGradient>
+        <filter id="cardBlur" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur stdDeviation="1.6"/>
+        </filter>
+        <filter id="cutShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="1" dy="2" stdDeviation="1.2" flood-color="#4A251B" flood-opacity="0.35"/>
+        </filter>
+      </defs>
 
-    <!-- Plane 1: Far Background Cream Cardstock Wall & Kraft Floor -->
-    <rect x="0" y="0" width="1280" height="585" fill="#F5EDE0"/>
-    <rect x="0" y="585" width="1280" height="135" fill="#DFC3A1"/>
-    <line x1="0" y1="585" x2="1280" y2="585" stroke="#C7A57F" stroke-width="4"/>
+      <!-- 100% Original Studio-Photographed Papercraft Counselor & Diorama -->
+      <image href="assets/style_b.jpg" x="0" y="0" width="1376" height="768"/>
 
-    <!-- Plane 2: Cutout Classroom Window with Sliding Paper Clouds on Tracks! -->
-    <g filter="url(#paperShadow)">
-      <rect x="52" y="106" width="218" height="196" rx="8" fill="#BBD9E6"/>
-      <g id="paper-cloud-1" transform="translate(80, 152)">
-        <path d="M0,18 Q12,0 28,8 Q42,-4 56,10 Q70,8 70,22 L0,22 Z" fill="#FFFDF8" filter="url(#paperShadow)"/>
-      </g>
-      <!-- Paper tree hill inside window -->
-      <path d="M52,302 Q130,248 270,275 L270,302 Z" fill="#9DB277"/>
-      <!-- Window frame cutout -->
-      <path d="M40,94 H282 V314 H40 Z M58,112 V296 H264 V112 Z" fill="#EFE2CE" fill-rule="evenodd"/>
-      <rect x="156" y="110" width="10" height="188" fill="#EFE2CE"/>
-      <rect x="56" y="200" width="210" height="10" fill="#EFE2CE"/>
-      <rect x="34" y="88" width="254" height="14" rx="4" fill="#E9A984"/>
-    </g>
-
-    <!-- Cardboard Bookshelf on left -->
-    <g filter="url(#paperShadow)">
-      <rect x="32" y="346" width="142" height="240" rx="6" fill="#D5B28B"/>
-      <rect x="44" y="362" width="118" height="56" fill="#B9936D"/>
-      <rect x="44" y="434" width="118" height="56" fill="#B9936D"/>
-      <rect x="52" y="374" width="18" height="44" rx="2" fill="#E38A88"/>
-      <rect x="74" y="380" width="16" height="38" rx="2" fill="#9DB277"/>
-      <rect x="94" y="370" width="20" height="48" rx="2" fill="#BFA0D6"/>
-      <rect x="54" y="446" width="20" height="44" rx="2" fill="#F2A679"/>
-      <rect x="78" y="452" width="18" height="38" rx="2" fill="#6F3753"/>
-    </g>
-
-    <!-- Plane 3: Layered Torn-Paper Cutout Right Wall -->
-    <g filter="url(#deepShadow)">
-      <path d="M635 0 L1280 0 L1280 720 L615 720 Q588 560 622 410 Q654 260 608 130 Z" fill="#EFE4D3"/>
-      <path d="M662 0 L1280 0 L1280 720 L642 720 Q620 560 650 410 Q678 260 638 130 Z" fill="#FAF4EA"/>
-    </g>
-
-    <!-- =========================================================== -->
-    <!-- LIVE 12FPS HINGED PAPERCRAFT PUPPET COUNSELOR CHARACTER     -->
-    <!-- =========================================================== -->
-    <g id="paper-puppet" transform="translate(306, 404)">
-      <!-- Back Layered Plum Cardstock Hair -->
-      <g id="pp-hair-back" filter="url(#paperShadow)">
-        <path d="M-92,-124 C-130,-60 -126,28 -102,86 C-76,120 76,120 102,86 C126,28 130,-60 92,-124 C56,-178 -56,-178 -92,-124 Z" fill="#5B2440"/>
+      <!-- Pixel-Locked 12fps Stepped Cardstock Blinking Eyes -->
+      <g id="pp-blink-layer" opacity="0">
+        <ellipse cx="497" cy="208" rx="15" ry="19" fill="url(#paperSkinEyeL)" filter="url(#cardBlur)"/>
+        <ellipse cx="570" cy="206" rx="15" ry="19" fill="url(#paperSkinEyeR)" filter="url(#cardBlur)"/>
+        <path d="M485,209 Q497,219 509,208" fill="none" stroke="#4D1F34" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M558,207 Q570,217 582,206" fill="none" stroke="#4D1F34" stroke-width="4.5" stroke-linecap="round"/>
       </g>
 
-      <!-- Layered Cardigan & Cream Shirt Body -->
-      <g id="pp-body" filter="url(#paperShadow)">
-        <!-- Cream textured cardstock shirt -->
-        <path d="M-46,78 L46,78 L60,260 L-60,260 Z" fill="#FAF0DF"/>
-        <!-- Plum trousers -->
-        <rect x="-78" y="246" width="156" height="80" fill="#5E1A3B"/>
-        <!-- Left & Right Layered Sage Cardigan Panels -->
-        <path d="M-122,116 C-108,82 -70,74 -40,78 L-26,256 L-124,256 Z" fill="#A5B886"/>
-        <path d="M122,116 C108,82 70,74 40,78 L26,256 L124,256 Z" fill="#A5B886"/>
-        <!-- Cut-paper pockets with shadow -->
-        <rect x="-106" y="192" width="44" height="44" rx="6" fill="#96AA76" filter="url(#paperShadow)"/>
-        <rect x="62" y="192" width="44" height="44" rx="6" fill="#96AA76" filter="url(#paperShadow)"/>
-        <!-- Left cardboard arm -->
-        <path d="M-120,118 C-146,174 -146,232 -128,274 L-94,268 C-104,228 -100,178 -86,144 Z" fill="#9BB07C" filter="url(#paperShadow)"/>
-        <path d="M-126,272 C-132,292 -118,308 -106,304 C-94,300 -90,282 -96,268 Z" fill="#F2C8A8"/>
-      </g>
-
-      <!-- HINGED RIGHT CARDBOARD ARM (pivots on visible brass brad!) -->
-      <g id="pp-right-arm" transform="translate(102, 128)" filter="url(#paperShadow)">
-        <path d="M-10,-14 C44,12 92,-12 132,-46 L146,-22 C100,26 42,48 -18,22 Z" fill="#9BB07C"/>
-        <!-- Cutout paper hand -->
-        <g transform="translate(138, -34) rotate(-22)">
-          <path d="M0,0 C16,-14 38,-14 44,-2 C48,6 34,14 22,15 C32,20 26,29 14,27 C4,25 -6,16 -4,6 Z" fill="#F2C8A8"/>
+      <!-- Pixel-Locked 12fps Stop-Motion Flip-Card Cut-Paper Mouth -->
+      <g id="pp-talk-layer" opacity="0">
+        <!-- Seamless lit cardstock skin patch over original smile -->
+        <ellipse cx="534" cy="259" rx="34" ry="16" fill="url(#paperSkinMouth)" filter="url(#cardBlur)"/>
+        <!-- State 1: Medium cut-paper oval mouth -->
+        <ellipse id="pp-m1" cx="534" cy="260" rx="16" ry="9" fill="#8C3A48" stroke="#5E1A3B" stroke-width="2" filter="url(#cutShadow)" opacity="0"/>
+        <!-- State 2: Wide expressive cut-paper talking mouth -->
+        <g id="pp-m2" opacity="0" filter="url(#cutShadow)">
+          <path d="M510,253 Q534,279 558,253 Q534,259 510,253 Z" fill="#8C3A48" stroke="#5E1A3B" stroke-width="2"/>
+          <path d="M519,255 Q534,260 549,255" fill="none" stroke="#FFFDF8" stroke-width="3.2" stroke-linecap="round"/>
         </g>
-        <!-- Brass paper-brad joint! -->
-        <circle cx="0" cy="4" r="6.5" fill="url(#brassBrad)"/>
       </g>
+    </svg>
+  </div>
 
-      <!-- HINGED PAPER HEAD (tilts, blinks & flip-card lip-syncs at 12fps!) -->
-      <g id="pp-head" transform="translate(0, -10)">
-        <!-- Cardboard neck -->
-        <rect x="-20" y="42" width="40" height="48" rx="14" fill="#E3B390" filter="url(#paperShadow)"/>
-        <!-- Cutout ears -->
-        <circle cx="-72" cy="-16" r="14" fill="#F2C8A8" filter="url(#paperShadow)"/>
-        <circle cx="72" cy="-16" r="14" fill="#F2C8A8" filter="url(#paperShadow)"/>
-        <!-- Main Face Cardstock Cutout -->
-        <path d="M-72,-56 C-72,-122 72,-122 72,-56 C72,18 44,60 0,60 C-44,60 -72,18 -72,-56 Z" fill="#F4CBAE" filter="url(#paperShadow)"/>
-        <!-- Cut-paper oval blush circles -->
-        <ellipse cx="-42" cy="4" rx="16" ry="10" fill="#E38A88" opacity="0.65"/>
-        <ellipse cx="42" cy="4" rx="16" ry="10" fill="#E38A88" opacity="0.65"/>
-        <!-- Cut-paper eyebrows -->
-        <rect x="-44" y="-48" width="24" height="6" rx="3" transform="rotate(-8 -32 -45)" fill="#5B2440"/>
-        <rect x="20" y="-48" width="24" height="6" rx="3" transform="rotate(8 32 -45)" fill="#5B2440"/>
-        <!-- Cut-paper eyes (stepped stop-motion blink!) -->
-        <g id="pp-eye-l" transform="translate(-28, -22)">
-          <ellipse cx="0" cy="0" rx="7" ry="10" fill="#461B31"/>
-          <circle cx="-2" cy="-3" r="2.2" fill="#FFFDF8"/>
-        </g>
-        <g id="pp-eye-r" transform="translate(28, -22)">
-          <ellipse cx="0" cy="0" rx="7" ry="10" fill="#461B31"/>
-          <circle cx="-2" cy="-3" r="2.2" fill="#FFFDF8"/>
-        </g>
-        <!-- Paper nose triangle -->
-        <path d="M0,-18 L7,2 L-4,2 Z" fill="#E0B08E"/>
-        <!-- STOP-MOTION FLIP-CARD MOUTH (3 discrete paper cutouts!) -->
-        <g transform="translate(0, 24)">
-          <path id="pp-m0" d="M-20,-2 Q0,14 20,-2 Q0,5 -20,-2 Z" fill="#FFFDF8" stroke="#8C3B4B" stroke-width="2.5"/>
-          <ellipse id="pp-m1" cx="0" cy="4" rx="13" ry="8" fill="#8C3B4B" stroke="#5E1A3B" stroke-width="2" opacity="0"/>
-          <path id="pp-m2" d="M-19,-3 Q0,22 19,-3 Z" fill="#8C3B4B" stroke="#5E1A3B" stroke-width="2" opacity="0"/>
-        </g>
-        <!-- Front Layered Plum Hair Bangs -->
-        <path d="M-80,-58 C-74,-138 78,-140 80,-58 C46,-88 12,-96 -14,-74 C-42,-60 -62,-56 -80,-58 Z" fill="#682B4B" filter="url(#paperShadow)"/>
-      </g>
-    </g>
-
-    <!-- Plane 4: Foreground Layered Paper Flowers & Leaves (Depth Occluders) -->
-    <g id="fg-garden" filter="url(#deepShadow)">
-      <g id="leaf-bl" transform="translate(-18, 608)">
-        <path d="M0 112 Q42 18 148 52 Q84 122 0 112 Z" fill="#9DB277"/>
-        <path d="M25 116 Q98 46 196 98 Q112 142 25 116 Z" fill="#7D9658"/>
-      </g>
-      <g id="leaf-tr" transform="translate(1148, -22)">
-        <path d="M132 0 Q30 35 16 122 Q112 106 132 0 Z" fill="#E38A88"/>
-        <path d="M136 20 Q56 70 56 156 Q136 126 136 20 Z" fill="#F2A679"/>
-      </g>
-    </g>
+  <!-- Layered Paper Cutout Right Wall -->
+  <svg id="paper-wall" viewBox="0 0 670 720" preserveAspectRatio="none">
+    <path d="M58 0 L670 0 L670 720 L38 720 Q12 560 44 410 Q74 260 32 130 Z" fill="#EFE4D3"/>
+    <path d="M84 0 L670 0 L670 720 L64 720 Q42 560 72 410 Q100 260 62 130 Z" fill="#FAF4EA"/>
   </svg>
 
-  <!-- Craft Tag -->
   <div id="craft-tag">
     <img src="assets/logo.png" alt="Logo" />
     <div>
-      <div class="t1">Stil B • Canlı Kağıt Kesme Kukla (12 fps)</div>
-      <div class="t2">Stop-Motion Diorama • Hareketli Eklem &amp; Lip-Sync</div>
+      <div class="t1">Stil B • Orijinal Kağıt Kesme (12 fps)</div>
+      <div class="t2">Gerçek Karton Dokusu + Stop-Motion Canlı Yüz</div>
     </div>
   </div>
 
-  <!-- Hanging Cardboard Intro Sign -->
   <div id="intro-sign">
     <div class="string-l"></div>
     <div class="string-r"></div>
@@ -307,7 +230,6 @@
     </div>
   </div>
 
-  <!-- Cardboard Pull-Tab Steps -->
   <div id="tabs-stage">
     <div class="pull-tab" id="tab1" style="background:#FCE5D0;border:3px solid #E9BE98;">
       <div class="tab-ear" style="background:#F2A679;"></div>
@@ -361,12 +283,22 @@
     </div>
   </div>
 
-  <!-- Outro Pop-Up Diorama -->
+  <svg id="fg-leaves" viewBox="0 0 1280 720">
+    <g id="leaf-bl" transform="translate(-20, 610)">
+      <path d="M0 110 Q40 20 140 50 Q80 120 0 110 Z" fill="#9DB277"/>
+      <path d="M25 115 Q95 45 190 95 Q110 140 25 115 Z" fill="#7D9658"/>
+    </g>
+    <g id="leaf-tr" transform="translate(1150, -25)">
+      <path d="M130 0 Q30 35 15 120 Q110 105 130 0 Z" fill="#E38A88"/>
+      <path d="M135 20 Q55 70 55 155 Q135 125 135 20 Z" fill="#F2A679"/>
+    </g>
+  </svg>
+
   <div id="outro-diorama">
     <div class="popup-card" id="popup-box">
       <img src="assets/logo.png" alt="Rehberlik Bahçesi" />
       <div class="popup-quote">“Küçük bir anlayış,<br/>büyük bir güven büyütür.”</div>
-      <div class="popup-ribbon">Rehberlik Bahçesi • Stil B: Canlı Kağıt Kesme Kukla</div>
+      <div class="popup-ribbon">Rehberlik Bahçesi • Stil B: Orijinal Kağıt Kesme Diorama</div>
     </div>
   </div>
 
@@ -431,37 +363,28 @@ window.renderFrame = function(rawT) {
 
   const energy = getVoiceEnergy(rawT);
 
-  // Sliding paper cloud on window rail
-  const cloudX = 64 + ((t * 14) % 150);
-  document.getElementById('paper-cloud-1').setAttribute('transform', `translate(${cloudX.toFixed(1)}, 148)`);
+  // Subtle 12fps stop-motion puppet sway on the REAL studio-photographed papercraft diorama
+  const swayRot = Math.round((Math.sin(t * 2.0) * 0.8 + (energy > 0.2 ? Math.sin(t * 10) * 0.6 : 0)) * 2) / 2;
+  const swayY = (energy > 0.25 ? -3 : 0) + Math.round(Math.sin(t * 1.8) * 2.5);
+  document.getElementById('diorama-wrap').style.transform = `translateY(${swayY}px) rotate(${swayRot}deg) scale(1.02)`;
 
-  // LIVE 12FPS PAPER PUPPET ANIMATION
-  const bounceY = Math.round(Math.sin(t * 2.4) * 4);
-  document.getElementById('paper-puppet').setAttribute('transform', `translate(306, ${404 + bounceY})`);
+  // 12fps Stepped Blink on the REAL cardstock eyes
+  const bp = t % 3.1;
+  document.getElementById('pp-blink-layer').setAttribute('opacity', (bp >= 2.86 && bp <= 3.04) ? '1' : '0');
 
-  // Hinged head tilt & stepped nod
-  const headRot = Math.round((Math.sin(t * 1.8) * 3.5 + (energy > 0.2 ? Math.sin(t * 10) * 2.8 : 0)) * 2) / 2;
-  document.getElementById('pp-head').setAttribute('transform', `translate(0, ${-10 - (energy > 0.28 ? 3 : 0)}) rotate(${headRot})`);
-
-  // Stepped stop-motion eye blink
-  const bp = t % 3.0;
-  const eyeClosed = (bp >= 2.75 && bp <= 2.92);
-  const eyeSY = eyeClosed ? 0.12 : 1.0;
-  document.getElementById('pp-eye-l').setAttribute('transform', `translate(-28, -22) scale(1, ${eyeSY})`);
-  document.getElementById('pp-eye-r').setAttribute('transform', `translate(28, -22) scale(1, ${eyeSY})`);
-
-  // Flip-card 3-state paper mouth (stop-motion lip-sync!)
-  document.getElementById('pp-m0').setAttribute('opacity', energy <= 0.16 ? '1' : '0');
-  document.getElementById('pp-m1').setAttribute('opacity', (energy > 0.16 && energy <= 0.42) ? '1' : '0');
-  document.getElementById('pp-m2').setAttribute('opacity', energy > 0.42 ? '1' : '0');
-
-  // Hinged cardboard arm pivoting on brass brad!
-  const armDeg = Math.round(-6 + Math.sin(t * 2.6) * 9 + (energy > 0.2 ? Math.sin(t * 7.5) * 10 : 0));
-  document.getElementById('pp-right-arm').setAttribute('transform', `translate(102, 128) rotate(${armDeg})`);
+  // 12fps Flip-Card Cut-Paper Lip-Sync on the REAL cardstock face!
+  const talkLayer = document.getElementById('pp-talk-layer');
+  if (energy > 0.16) {
+    talkLayer.setAttribute('opacity', '1');
+    document.getElementById('pp-m1').setAttribute('opacity', energy <= 0.42 ? '1' : '0');
+    document.getElementById('pp-m2').setAttribute('opacity', energy > 0.42 ? '1' : '0');
+  } else {
+    talkLayer.setAttribute('opacity', '0');
+  }
 
   // Foreground leaves gentle stop-motion rustle
-  document.getElementById('leaf-bl').setAttribute('transform', `translate(-18, 608) rotate(${(Math.sin(t * 2.5) * 3.5).toFixed(1)})`);
-  document.getElementById('leaf-tr').setAttribute('transform', `translate(1148, -22) rotate(${(Math.cos(t * 2.2) * 3.2).toFixed(1)})`);
+  document.getElementById('leaf-bl').setAttribute('transform', `translate(-20, 610) rotate(${(Math.sin(t * 2.5) * 3.5).toFixed(1)})`);
+  document.getElementById('leaf-tr').setAttribute('transform', `translate(1150, -25) rotate(${(Math.cos(t * 2.2) * 3.2).toFixed(1)})`);
 
   // Hanging cardboard intro sign
   const introEl = document.getElementById('intro-sign');

@@ -12,22 +12,35 @@
   }
   #stage {
     position: relative; width: 1280px; height: 720px; overflow: hidden;
-    background: radial-gradient(circle at 25% 30%, #FFF6EA 0%, #FDF9F3 52%, #F3EAF7 100%);
+    background: #FDF9F3;
   }
   #grain {
     position: absolute; inset: 0; pointer-events: none; z-index: 90;
-    opacity: 0.085; mix-blend-mode: multiply;
+    opacity: 0.06; mix-blend-mode: multiply;
   }
-  .wc-bloom {
-    position: absolute; border-radius: 50%; filter: blur(46px); pointer-events: none; opacity: 0.34;
+  /* Full-bleed ORIGINAL watercolor artwork + pixel-locked live facial animation */
+  #hero-rig-wrap {
+    position: absolute; left: -12px; top: -8px; width: 1304px; height: 736px;
+    transform-origin: 30% 48%;
+    will-change: transform;
   }
-  /* Full-stage watercolor SVG world (room + LIVE animated watercolor counselor + petals) */
-  #wc-world {
-    position: absolute; inset: 0; width: 1280px; height: 720px; z-index: 15;
+  #hero-svg {
+    width: 100%; height: 100%; display: block;
   }
-  /* Top-left style badge */
+  /* Soft watercolor wash over far-right canvas for crisp readable storybook cards */
+  #right-wash {
+    position: absolute; inset: 0; pointer-events: none; z-index: 18;
+    background: linear-gradient(90deg,
+      rgba(253,249,243,0) 0%,
+      rgba(253,249,243,0) 44%,
+      rgba(253,249,243,0.78) 55%,
+      rgba(253,249,243,0.92) 66%,
+      rgba(253,249,243,0.88) 100%);
+  }
+
+  /* Style Badge (top-left) */
   #style-badge {
-    position: absolute; top: 24px; left: 30px; z-index: 60;
+    position: absolute; top: 24px; left: 28px; z-index: 60;
     display: flex; align-items: center; gap: 10px;
     background: rgba(255, 252, 247, 0.92);
     border: 1.5px solid rgba(157, 178, 119, 0.55);
@@ -39,13 +52,13 @@
   #style-badge .b-title { font-size: 14px; font-weight: 700; color: #5E1A3B; }
   #style-badge .b-sub { font-size: 11px; color: #7C636E; }
 
-  /* Right Storytelling Canvas */
+  /* Right Storytelling Panel */
   #story-panel {
-    position: absolute; right: 54px; top: 68px; width: 615px; height: 520px; z-index: 30;
+    position: absolute; right: 48px; top: 68px; width: 590px; height: 520px; z-index: 30;
   }
   #intro-group {
     position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
-    padding: 16px 10px;
+    padding: 16px 8px;
   }
   .kicker {
     display: inline-block; align-self: flex-start;
@@ -56,18 +69,18 @@
     border: 1px solid rgba(157,178,119,0.45);
   }
   .main-title {
-    font-size: 54px; line-height: 1.13; font-weight: 700; color: #5E1A3B;
+    font-size: 52px; line-height: 1.13; font-weight: 700; color: #5E1A3B;
     margin-bottom: 18px;
   }
   .main-title em { font-style: italic; color: #C96A50; }
   .intro-sub {
-    font-family: "Trebuchet MS", sans-serif; font-size: 21px; line-height: 1.5;
-    color: #5C4650; max-width: 520px; margin-bottom: 26px;
+    font-family: "Trebuchet MS", sans-serif; font-size: 20px; line-height: 1.5;
+    color: #5C4650; max-width: 500px; margin-bottom: 24px;
   }
-  .pill-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pill-row { display: flex; gap: 10px; flex-wrap: wrap; }
   .pill {
-    font-family: "Trebuchet MS", sans-serif; font-size: 15px; font-weight: 700;
-    padding: 9px 18px; border-radius: 16px;
+    font-family: "Trebuchet MS", sans-serif; font-size: 14.5px; font-weight: 700;
+    padding: 9px 16px; border-radius: 16px;
     box-shadow: 0 5px 14px rgba(94,26,59,0.07);
   }
   .pill.p1 { background: #FDEBD9; color: #A6522C; }
@@ -79,9 +92,9 @@
     justify-content: center; gap: 18px; opacity: 0;
   }
   .story-card {
-    display: flex; align-items: center; gap: 22px;
+    display: flex; align-items: center; gap: 20px;
     background: rgba(255, 253, 249, 0.96);
-    border-radius: 26px; padding: 20px 26px;
+    border-radius: 26px; padding: 19px 24px;
     border: 2px solid #F2E6DA;
     box-shadow: 0 14px 34px rgba(94, 26, 59, 0.09);
     transform-origin: center left; opacity: 0;
@@ -91,15 +104,20 @@
     box-shadow: 0 18px 42px rgba(201, 106, 80, 0.18);
   }
   .card-illus {
-    width: 96px; height: 96px; flex-shrink: 0; border-radius: 20px;
+    width: 90px; height: 90px; flex-shrink: 0; border-radius: 20px;
     display: flex; align-items: center; justify-content: center;
   }
   .card-body .step-tag {
-    font-family: "Trebuchet MS", sans-serif; font-size: 13px; font-weight: 700;
+    font-family: "Trebuchet MS", sans-serif; font-size: 12.5px; font-weight: 700;
     text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 4px;
   }
-  .card-body h3 { font-size: 27px; color: #5E1A3B; margin-bottom: 5px; line-height: 1.2; }
-  .card-body p { font-family: "Trebuchet MS", sans-serif; font-size: 16px; color: #6B5560; line-height: 1.38; }
+  .card-body h3 { font-size: 26px; color: #5E1A3B; margin-bottom: 5px; line-height: 1.2; }
+  .card-body p { font-family: "Trebuchet MS", sans-serif; font-size: 15.5px; color: #6B5560; line-height: 1.38; }
+
+  #petals-svg {
+    position: absolute; inset: 0; width: 1280px; height: 720px;
+    pointer-events: none; z-index: 40;
+  }
 
   #outro-layer {
     position: absolute; inset: 0; z-index: 50;
@@ -140,177 +158,66 @@
 </head>
 <body>
 <div id="stage">
-  <div class="wc-bloom" id="bloom1" style="width:460px;height:460px;background:#F2A679;left:-60px;top:40px;"></div>
-  <div class="wc-bloom" id="bloom2" style="width:420px;height:420px;background:#BFA0D6;right:90px;bottom:-110px;"></div>
-  <div class="wc-bloom" id="bloom3" style="width:360px;height:360px;background:#9DB277;left:220px;bottom:-80px;"></div>
+  <!-- ORIGINAL HIGH-DETAIL WATERCOLOR ARTWORK + PIXEL-LOCKED BLINK & LIP-SYNC -->
+  <div id="hero-rig-wrap">
+    <svg id="hero-svg" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <!-- Exact sampled watercolor skin gradients for seamless blending -->
+        <radialGradient id="skinPatchMouth" cx="50%" cy="45%" r="55%">
+          <stop offset="0%" stop-color="#F7C7A5" stop-opacity="1"/>
+          <stop offset="68%" stop-color="#F6C5A3" stop-opacity="0.98"/>
+          <stop offset="100%" stop-color="#F5C3A1" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="eyelidPatchL" cx="50%" cy="48%" r="54%">
+          <stop offset="0%" stop-color="#F1BC9B" stop-opacity="1"/>
+          <stop offset="72%" stop-color="#EBB490" stop-opacity="0.98"/>
+          <stop offset="100%" stop-color="#E7AC87" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="eyelidPatchR" cx="50%" cy="48%" r="54%">
+          <stop offset="0%" stop-color="#F2BE9D" stop-opacity="1"/>
+          <stop offset="72%" stop-color="#ECB591" stop-opacity="0.98"/>
+          <stop offset="100%" stop-color="#E8AE89" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="softEdge" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.6"/>
+        </filter>
+      </defs>
 
-  <!-- WATERCOLOR STORYBOOK WORLD + LIVE ANIMATED COUNSELOR -->
-  <svg id="wc-world" viewBox="0 0 1280 720">
-    <defs>
-      <!-- Hand-painted watercolor soft-edge displacement filter -->
-      <filter id="wcEdge" x="-8%" y="-8%" width="116%" height="116%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-      <radialGradient id="wcSkin" cx="42%" cy="38%" r="62%">
-        <stop offset="0%" stop-color="#FFE6D3"/>
-        <stop offset="68%" stop-color="#F7C9AC"/>
-        <stop offset="100%" stop-color="#E7AC8A"/>
-      </radialGradient>
-      <linearGradient id="wcHair" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#6B4436"/>
-        <stop offset="55%" stop-color="#4B2B22"/>
-        <stop offset="100%" stop-color="#351C16"/>
-      </linearGradient>
-      <linearGradient id="wcCardigan" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#B0C48D"/>
-        <stop offset="60%" stop-color="#8FA66A"/>
-        <stop offset="100%" stop-color="#768E52"/>
-      </linearGradient>
-      <radialGradient id="wcBlush" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#E68882" stop-opacity="0.65"/>
-        <stop offset="100%" stop-color="#E68882" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="sunWindow" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#FFF5DC" stop-opacity="0.95"/>
-        <stop offset="100%" stop-color="#FDE3C2" stop-opacity="0.5"/>
-      </linearGradient>
-    </defs>
+      <!-- 100% Original Hand-Painted Watercolor Artwork -->
+      <image href="assets/style_a.jpg" x="0" y="0" width="1376" height="768"/>
 
-    <!-- Soft Watercolor Guidance Room Backdrop (left side) -->
-    <g id="wc-room" filter="url(#wcEdge)" opacity="0.88">
-      <!-- Warm sunlit window -->
-      <rect x="42" y="72" width="210" height="250" rx="14" fill="url(#sunWindow)" stroke="#C9A27E" stroke-width="4" opacity="0.85"/>
-      <line x1="147" y1="72" x2="147" y2="322" stroke="#C9A27E" stroke-width="3.5"/>
-      <line x1="42" y1="196" x2="252" y2="196" stroke="#C9A27E" stroke-width="3.5"/>
-      <!-- Hanging watercolor plant -->
-      <g id="hanging-plant" transform="translate(115, 72)">
-        <line x1="0" y1="0" x2="0" y2="75" stroke="#B08A68" stroke-width="2.2"/>
-        <path d="M-24,75 L24,75 L16,105 L-16,105 Z" fill="#D98F6A" stroke="#8C583E" stroke-width="2"/>
-        <path d="M-18,75 Q-42,60 -46,85 Q-25,95 -14,78" fill="#9DB277"/>
-        <path d="M0,75 Q-14,45 4,48 Q16,58 6,75" fill="#7D9658"/>
-        <path d="M16,75 Q42,62 46,88 Q26,95 14,78" fill="#8FA66A"/>
-      </g>
-      <!-- Framed botanical watercolor prints on wall -->
-      <rect x="420" y="96" width="72" height="92" rx="6" fill="#FFF8EE" stroke="#CFA988" stroke-width="2.5"/>
-      <circle cx="456" cy="134" r="13" fill="#F2A679" opacity="0.8"/>
-      <path d="M456,147 L456,172" stroke="#7D9658" stroke-width="2.5"/>
-      <!-- Wooden bookshelf -->
-      <rect x="30" y="420" width="490" height="240" rx="10" fill="#E9CCA8" stroke="#B08A68" stroke-width="3" opacity="0.65"/>
-      <rect x="52" y="446" width="24" height="72" rx="3" fill="#E38A88" opacity="0.85"/>
-      <rect x="80" y="454" width="20" height="64" rx="3" fill="#9DB277" opacity="0.85"/>
-      <rect x="104" y="442" width="26" height="76" rx="3" fill="#BFA0D6" opacity="0.85"/>
-      <rect x="422" y="450" width="22" height="68" rx="3" fill="#F2A679" opacity="0.85"/>
-      <rect x="448" y="442" width="26" height="76" rx="3" fill="#9DB277" opacity="0.85"/>
-      <!-- Potted plant foreground-left -->
-      <g id="pot-plant" transform="translate(88, 560)">
-        <path d="M-28,0 L28,0 L20,62 L-20,62 Z" fill="#D58660" stroke="#8A4E34" stroke-width="2.2"/>
-        <path d="M0,0 Q-34,-45 -18,-90 Q10,-65 2,0" fill="#8DA566"/>
-        <path d="M0,0 Q34,-48 22,-95 Q-8,-68 -2,0" fill="#A6BC7F"/>
-      </g>
-    </g>
-
-    <!-- =================================================== -->
-    <!-- LIVE ANIMATED WATERCOLOR COUNSELOR CHARACTER        -->
-    <!-- =================================================== -->
-    <g id="wc-counselor" transform="translate(278, 396)" filter="url(#wcEdge)">
-      <!-- Half-up hair bun + flowing wavy watercolor back hair -->
-      <g id="wc-hair-back">
-        <ellipse cx="0" cy="-166" rx="44" ry="30" fill="url(#wcHair)" stroke="#3B2018" stroke-width="2.5"/>
-        <path d="M-32,-166 Q0,-182 32,-164" fill="none" stroke="#8A5D4B" stroke-width="2.5" opacity="0.6"/>
-        <path d="M-92,-124 C-136,-55 -134,58 -106,138 C-86,184 86,184 106,138 C134,58 136,-55 92,-124 C56,-172 -56,-172 -92,-124 Z" fill="url(#wcHair)" stroke="#3B2018" stroke-width="2.8"/>
-        <!-- Soft watercolor wavy strands -->
-        <path d="M-104,15 Q-122,68 -95,120" fill="none" stroke="#855847" stroke-width="2.8" opacity="0.55"/>
-        <path d="M104,15 Q122,68 95,120" fill="none" stroke="#855847" stroke-width="2.8" opacity="0.55"/>
+      <!-- Pixel-Locked Feathered Watercolor Blinking Eyelids -->
+      <g id="wc-blink-layer" opacity="0">
+        <ellipse cx="348" cy="233" rx="34" ry="20" fill="url(#eyelidPatchL)" filter="url(#softEdge)"/>
+        <ellipse cx="434" cy="231" rx="31" ry="20" fill="url(#eyelidPatchR)" filter="url(#softEdge)"/>
+        <path d="M320,236 Q348,247 376,235" fill="none" stroke="#3D2118" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M408,234 Q434,245 460,233" fill="none" stroke="#3D2118" stroke-width="3.6" stroke-linecap="round"/>
       </g>
 
-      <!-- Torso: Cozy Knit Sage Cardigan + Cream V-neck Blouse -->
-      <g id="wc-torso">
-        <path d="M-48,80 L48,80 L64,295 L-64,295 Z" fill="#FFFDF7" stroke="#6E4E42" stroke-width="2.4"/>
-        <!-- Blouse neckline & buttons -->
-        <path d="M-26,80 L0,136 L26,80" fill="none" stroke="#B69583" stroke-width="2.4"/>
-        <circle cx="0" cy="166" r="3.5" fill="#B69583"/>
-        <circle cx="0" cy="204" r="3.5" fill="#B69583"/>
-        <!-- Knit Sage Cardigan -->
-        <path d="M-128,118 C-110,84 -70,76 -42,80 L-22,295 L-148,295 Z" fill="url(#wcCardigan)" stroke="#53683A" stroke-width="2.8" stroke-linejoin="round"/>
-        <path d="M128,118 C110,84 70,76 42,80 L22,295 L148,295 Z" fill="url(#wcCardigan)" stroke="#53683A" stroke-width="2.8" stroke-linejoin="round"/>
-        <!-- Subtle knit texture lines -->
-        <path d="M-86,105 L-72,275 M-112,130 L-100,275 M86,105 L72,275 M112,130 L100,275" stroke="#69804A" stroke-width="1.8" stroke-dasharray="6 8" opacity="0.55"/>
-        <!-- Left gentle arm -->
-        <path d="M-126,120 C-156,178 -148,242 -102,276 L-64,252 C-92,222 -95,176 -80,144 Z" fill="url(#wcCardigan)" stroke="#53683A" stroke-width="2.6"/>
-        <!-- Left resting hand near heart -->
-        <g id="wc-left-hand" transform="translate(-76, 250)">
-          <path d="M0,0 C18,-10 42,-8 52,4 C56,12 42,20 26,18 C14,22 -4,14 0,0 Z" fill="url(#wcSkin)" stroke="#7D4E3D" stroke-width="2.2"/>
-        </g>
+      <!-- Pixel-Locked Watercolor Lip-Sync Overlay (fades seamlessly over original smile when speaking!) -->
+      <g id="wc-lip-layer" opacity="0">
+        <!-- Feathered watercolor skin patch matching exact chin/cheek tone -->
+        <ellipse cx="392" cy="309" rx="46" ry="24" fill="url(#skinPatchMouth)" filter="url(#softEdge)"/>
+        <!-- Dynamic watercolor mouth cavity + warm lips -->
+        <path id="wc-mouth-cavity" d="M362,304 Q392,324 422,304 Q392,309 362,304 Z" fill="#8C363B" stroke="#5E2326" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- Soft upper teeth highlight -->
+        <path id="wc-mouth-teeth" d="M372,305 Q392,311 412,305" fill="none" stroke="#FFFBF5" stroke-width="3.4" stroke-linecap="round" opacity="0.9"/>
+        <!-- Soft watercolor lower lip contour -->
+        <path id="wc-lower-lip" d="M371,317 Q392,327 413,316" fill="none" stroke="#C76E68" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
       </g>
+    </svg>
+  </div>
 
-      <!-- Live Animated Right Gesturing Arm (welcoming & explaining!) -->
-      <g id="wc-right-arm" transform="translate(104, 134)">
-        <path d="M-10,-12 C44,18 96,-4 140,-42 L152,-16 C104,32 42,54 -22,24 Z" fill="url(#wcCardigan)" stroke="#53683A" stroke-width="2.6" stroke-linejoin="round"/>
-        <g transform="translate(144, -30) rotate(-20)">
-          <path d="M0,0 C18,-16 42,-14 48,-2 C52,7 36,15 24,16 C34,22 28,31 15,28 C4,26 -6,16 -4,6 Z" fill="url(#wcSkin)" stroke="#7D4E3D" stroke-width="2.2" stroke-linejoin="round"/>
-        </g>
-      </g>
+  <div id="right-wash"></div>
 
-      <!-- Head & Face (live tilt, blink, lip-sync!) -->
-      <g id="wc-head" transform="translate(0, -10)">
-        <rect x="-21" y="42" width="42" height="52" rx="18" fill="#EBB89B" stroke="#7D4E3D" stroke-width="2.3"/>
-        <circle cx="-74" cy="-16" r="14" fill="url(#wcSkin)" stroke="#7D4E3D" stroke-width="2.2"/>
-        <circle cx="74" cy="-16" r="14" fill="url(#wcSkin)" stroke="#7D4E3D" stroke-width="2.2"/>
-        <!-- Soft storybook face -->
-        <path d="M-74,-58 C-74,-126 74,-126 74,-58 C74,18 46,64 0,64 C-46,64 -74,18 -74,-58 Z" fill="url(#wcSkin)" stroke="#7D4E3D" stroke-width="2.5"/>
-        <!-- Soft watercolor rosy cheeks -->
-        <ellipse cx="-44" cy="4" rx="22" ry="13" fill="url(#wcBlush)"/>
-        <ellipse cx="44" cy="4" rx="22" ry="13" fill="url(#wcBlush)"/>
-        <!-- Soft eyebrows -->
-        <path d="M-47,-44 Q-30,-56 -13,-46" fill="none" stroke="#4B2B22" stroke-width="3.8" stroke-linecap="round"/>
-        <path d="M13,-46 Q30,-56 47,-44" fill="none" stroke="#4B2B22" stroke-width="3.8" stroke-linecap="round"/>
-        <!-- Expressive Storybook Eyes (animated blink!) -->
-        <g id="wc-eye-l" transform="translate(-30, -22)">
-          <ellipse cx="0" cy="0" rx="11" ry="12" fill="#FFFFFF" stroke="#4B2B22" stroke-width="2.2"/>
-          <circle cx="1" cy="1" r="7" fill="#5A3324"/>
-          <circle cx="1.5" cy="1" r="3.5" fill="#23120D"/>
-          <circle cx="-2.5" cy="-3" r="2.8" fill="#FFFFFF"/>
-          <path d="M-12,-4 Q0,-15 12,-5" fill="none" stroke="#3B2018" stroke-width="3" stroke-linecap="round"/>
-        </g>
-        <g id="wc-eye-r" transform="translate(30, -22)">
-          <ellipse cx="0" cy="0" rx="11" ry="12" fill="#FFFFFF" stroke="#4B2B22" stroke-width="2.2"/>
-          <circle cx="-1" cy="1" r="7" fill="#5A3324"/>
-          <circle cx="-1.5" cy="1" r="3.5" fill="#23120D"/>
-          <circle cx="-2.5" cy="-3" r="2.8" fill="#FFFFFF"/>
-          <path d="M-12,-5 Q0,-15 12,-4" fill="none" stroke="#3B2018" stroke-width="3" stroke-linecap="round"/>
-        </g>
-        <!-- Delicate nose -->
-        <path d="M0,-20 Q5,-2 -1,5" fill="none" stroke="#B67B62" stroke-width="2.4" stroke-linecap="round"/>
-        <!-- Live Audio-Synced Watercolor Mouth -->
-        <g transform="translate(0, 26)">
-          <path id="wc-m-smile" d="M-21,-2 Q0,13 21,-2" fill="none" stroke="#9B474D" stroke-width="3.4" stroke-linecap="round"/>
-          <path id="wc-m-open" d="M-18,-3 Q0,20 18,-3 Q0,4 -18,-3 Z" fill="#A94B53" stroke="#6E2831" stroke-width="2.2" opacity="0"/>
-          <path id="wc-m-teeth" d="M-12,-1 Q0,3 12,-1" fill="none" stroke="#FFFDF9" stroke-width="3" stroke-linecap="round" opacity="0"/>
-        </g>
-        <!-- Parted Wavy Watercolor Bangs -->
-        <path d="M-82,-60 C-78,-144 78,-144 82,-60 C54,-92 18,-100 0,-74 C-18,-100 -54,-92 -82,-60 Z" fill="url(#wcHair)" stroke="#3B2018" stroke-width="2.6" stroke-linejoin="round"/>
-        <path d="M-54,-108 Q-18,-126 0,-96 Q18,-126 54,-108" fill="none" stroke="#8C5F4C" stroke-width="2.8" opacity="0.55"/>
-      </g>
-    </g>
-
-    <!-- Floating Watercolor Botanical Petals -->
-    <g id="petal1" opacity="0.72"><path d="M0 0 C12 -14, 30 -10, 32 4 C20 14, 4 12, 0 0 Z" fill="#F2A679"/></g>
-    <g id="petal2" opacity="0.65"><path d="M0 0 C10 -12, 26 -8, 28 3 C18 12, 4 10, 0 0 Z" fill="#BFA0D6"/></g>
-    <g id="petal3" opacity="0.68"><path d="M0 0 C14 -10, 28 -4, 24 8 C12 14, 2 8, 0 0 Z" fill="#9DB277"/></g>
-    <g id="petal4" opacity="0.62"><path d="M0 0 C10 -12, 24 -8, 26 4 C16 12, 2 10, 0 0 Z" fill="#E38A88"/></g>
-  </svg>
-
-  <!-- Top-left style badge -->
   <div id="style-badge">
     <img src="assets/logo.png" alt="Logo" />
     <div>
-      <div class="b-title">Stil A • Canlı Suluboya Çocuk Kitabı</div>
-      <div class="b-sub">Göz Kırpan &amp; Lip-Sync Suluboya Karakter</div>
+      <div class="b-title">Stil A • Orijinal Suluboya (Canlı Yüz)</div>
+      <div class="b-sub">El Boyaması Doku + Göz Kırpma &amp; Lip-Sync</div>
     </div>
   </div>
 
-  <!-- Right Storytelling Area -->
   <div id="story-panel">
     <div id="intro-group">
       <div class="kicker">İlkokul Rehberlik • Veli &amp; Öğretmen</div>
@@ -329,7 +236,7 @@
     <div id="steps-group">
       <div class="story-card" id="card1">
         <div class="card-illus" style="background:linear-gradient(135deg,#FFF1E3,#FCE0C8);">
-          <svg width="70" height="70" viewBox="0 0 70 70">
+          <svg width="66" height="66" viewBox="0 0 70 70">
             <circle id="breath-ring" cx="35" cy="35" r="22" fill="#F2A679" opacity="0.28"/>
             <path d="M18 39 C18 31, 25 27, 31 29 C34 22, 46 22, 49 30 C55 30, 58 36, 54 42 C52 45, 48 46, 44 46 L24 46 C20 46, 18 43, 18 39 Z" fill="#FFFFFF" stroke="#C96A50" stroke-width="2.5" stroke-linejoin="round"/>
             <path d="M24 53 Q35 49 46 53" fill="none" stroke="#9DB277" stroke-width="2.5" stroke-linecap="round"/>
@@ -344,7 +251,7 @@
 
       <div class="story-card" id="card2">
         <div class="card-illus" style="background:linear-gradient(135deg,#F6ECFA,#E8D7F4);">
-          <svg width="70" height="70" viewBox="0 0 70 70">
+          <svg width="66" height="66" viewBox="0 0 70 70">
             <path d="M35 54 C35 54 15 41 15 27 C15 20 21 15 27 15 C31 15 34 18 35 21 C36 18 39 15 43 15 C49 15 55 20 55 27 C55 41 35 54 35 54 Z" fill="#E38A88" opacity="0.88" stroke="#5E1A3B" stroke-width="2"/>
             <circle cx="28" cy="27" r="3" fill="#FFFDF9" opacity="0.7"/>
           </svg>
@@ -358,7 +265,7 @@
 
       <div class="story-card" id="card3">
         <div class="card-illus" style="background:linear-gradient(135deg,#EEF5E6,#DCEAC9);">
-          <svg width="70" height="70" viewBox="0 0 70 70">
+          <svg width="66" height="66" viewBox="0 0 70 70">
             <path d="M35 56 Q35 39 35 28" stroke="#6B8245" stroke-width="3.2" stroke-linecap="round"/>
             <path d="M35 45 Q22 43 20 33 Q30 33 35 41" fill="#9DB277"/>
             <path d="M35 43 Q48 41 50 31 Q40 31 35 39" fill="#86A05E"/>
@@ -377,11 +284,17 @@
     </div>
   </div>
 
-  <!-- Outro Watercolor Card -->
+  <svg id="petals-svg" viewBox="0 0 1280 720">
+    <g id="petal1" opacity="0.72"><path d="M0 0 C12 -14, 30 -10, 32 4 C20 14, 4 12, 0 0 Z" fill="#F2A679"/></g>
+    <g id="petal2" opacity="0.65"><path d="M0 0 C10 -12, 26 -8, 28 3 C18 12, 4 10, 0 0 Z" fill="#BFA0D6"/></g>
+    <g id="petal3" opacity="0.68"><path d="M0 0 C14 -10, 28 -4, 24 8 C12 14, 2 8, 0 0 Z" fill="#9DB277"/></g>
+    <g id="petal4" opacity="0.62"><path d="M0 0 C10 -12, 24 -8, 26 4 C16 12, 2 10, 0 0 Z" fill="#E38A88"/></g>
+  </svg>
+
   <div id="outro-layer">
     <img id="outro-logo" src="assets/logo.png" alt="Rehberlik Bahçesi" />
     <div id="outro-quote">“Küçük bir anlayış,<br/>büyük bir güven büyütür.”</div>
-    <div id="outro-sub">Rehberlik Bahçesi • Stil A: Canlı Suluboya Çocuk Kitabı</div>
+    <div id="outro-sub">Rehberlik Bahçesi • Stil A: Orijinal Suluboya Çocuk Kitabı</div>
   </div>
 
   <div id="caption-wrap"><div id="caption-box"></div></div>
@@ -443,49 +356,44 @@ window.renderFrame = function(t) {
 
   const energy = getVoiceEnergy(t);
 
-  // LIVE WATERCOLOR CHARACTER ANIMATION
-  const breathe = Math.sin(t * 2.0) * 3.8;
-  document.getElementById('wc-counselor').setAttribute('transform', `translate(278, ${(396 + breathe).toFixed(1)})`);
+  // Subtle living breathing + gentle warm camera drift on the REAL watercolor painting
+  const scale = 1.015 + 0.014 * Math.sin(t * 0.45) + energy * 0.005;
+  const rot = Math.sin(t * 0.7) * 0.45 + energy * Math.sin(t * 4.5) * 0.25;
+  const tx = Math.sin(t * 0.5) * 5;
+  const ty = Math.cos(t * 0.75) * 4 - energy * 2.0;
+  document.getElementById('hero-rig-wrap').style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
 
-  // Expressive head tilt & subtle nod while talking
-  const headRot = Math.sin(t * 1.25) * 3.4 + energy * Math.sin(t * 7.2) * 2.4;
-  const headY = -10 - energy * 3.2;
-  document.getElementById('wc-head').setAttribute('transform', `translate(0, ${headY.toFixed(1)}) rotate(${headRot.toFixed(2)})`);
-
-  // Natural blinking every 3.4s
-  const bp = t % 3.4;
-  let eyeSY = 1.0;
-  if (bp > 3.15 && bp < 3.33) {
-    eyeSY = Math.max(0.08, Math.abs(Math.cos(((bp - 3.15) / 0.18) * Math.PI)));
+  // Natural Feathered Blinking Eyelids on the REAL painted eyes (every 3.3s)
+  const bp = t % 3.3;
+  let lidClosed = 0;
+  if (bp > 3.06 && bp < 3.24) {
+    lidClosed = Math.sin(((bp - 3.06) / 0.18) * Math.PI);
   }
-  document.getElementById('wc-eye-l').setAttribute('transform', `translate(-30, -22) scale(1, ${eyeSY.toFixed(2)})`);
-  document.getElementById('wc-eye-r').setAttribute('transform', `translate(30, -22) scale(1, ${eyeSY.toFixed(2)})`);
+  document.getElementById('wc-blink-layer').setAttribute('opacity', lidClosed.toFixed(2));
 
-  // Live audio-reactive lip-sync
-  const mOpenVal = clamp(energy * 1.4, 0, 1);
-  if (mOpenVal > 0.16) {
-    document.getElementById('wc-m-smile').setAttribute('opacity', '0');
-    const mh = 8 + mOpenVal * 15;
-    const mw = 15 + mOpenVal * 6;
-    const mEl = document.getElementById('wc-m-open');
-    mEl.setAttribute('opacity', '1');
-    mEl.setAttribute('d', `M-${mw.toFixed(1)},-3 Q0,${mh.toFixed(1)} ${mw.toFixed(1)},-3 Q0,4 -${mw.toFixed(1)},-3 Z`);
-    document.getElementById('wc-m-teeth').setAttribute('opacity', mOpenVal > 0.35 ? '0.9' : '0');
+  // Seamless Audio-Reactive Watercolor Lip-Sync on the REAL painted face!
+  const talkAmt = clamp((energy - 0.10) * 1.45, 0, 1);
+  const lipLayer = document.getElementById('wc-lip-layer');
+  if (talkAmt > 0.05) {
+    lipLayer.setAttribute('opacity', clamp(talkAmt * 1.6, 0, 1).toFixed(2));
+    const openH = 10 + talkAmt * 16;
+    const halfW = 24 + talkAmt * 9;
+    const topY = 301 - talkAmt * 1.5;
+    const botY = topY + openH;
+    document.getElementById('wc-mouth-cavity').setAttribute(
+      'd',
+      `M${(392 - halfW).toFixed(1)},${topY.toFixed(1)} Q392,${(botY + 5).toFixed(1)} ${(392 + halfW).toFixed(1)},${topY.toFixed(1)} Q392,${(topY + 5).toFixed(1)} ${(392 - halfW).toFixed(1)},${topY.toFixed(1)} Z`
+    );
+    document.getElementById('wc-mouth-teeth').setAttribute('opacity', talkAmt > 0.28 ? '0.88' : '0.35');
+    document.getElementById('wc-lower-lip').setAttribute(
+      'd',
+      `M${(392 - halfW * 0.72).toFixed(1)},${(botY + 1).toFixed(1)} Q392,${(botY + 8).toFixed(1)} ${(392 + halfW * 0.72).toFixed(1)},${(botY + 1).toFixed(1)}`
+    );
   } else {
-    document.getElementById('wc-m-smile').setAttribute('opacity', '1');
-    document.getElementById('wc-m-open').setAttribute('opacity', '0');
-    document.getElementById('wc-m-teeth').setAttribute('opacity', '0');
+    lipLayer.setAttribute('opacity', '0');
   }
 
-  // Animated gesturing right arm + gentle left hand breath
-  const rArmRot = -8 + Math.sin(t * 2.4) * 7 + energy * Math.sin(t * 6.2) * 8.5;
-  document.getElementById('wc-right-arm').setAttribute('transform', `translate(104, 134) rotate(${rArmRot.toFixed(2)})`);
-  document.getElementById('wc-left-hand').setAttribute('transform', `translate(-76, ${(250 + Math.sin(t * 2.2) * 4).toFixed(1)})`);
-
-  // Hanging plant gentle sway
-  document.getElementById('hanging-plant').setAttribute('transform', `translate(115, 72) rotate(${(Math.sin(t * 1.3) * 2.5).toFixed(2)})`);
-
-  // Floating petals
+  // Floating botanical petals
   const petals = [
     { id: 'petal1', x0: 1180, y0: 90, vx: -14, vy: 9, rot: 25 },
     { id: 'petal2', x0: 660, y0: 55, vx: 11, vy: 7, rot: -18 },
