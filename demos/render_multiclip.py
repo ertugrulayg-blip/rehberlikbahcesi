@@ -12,35 +12,42 @@ def load_clip_frames(name: str):
     d = os.path.join(CLIP_ROOT, name)
     files = sorted(f for f in os.listdir(d) if f.endswith(".jpg"))
     paths = [os.path.join(d, f) for f in files]
-    # Seamless ping-pong loop
     return paths + paths[-2:0:-1]
 
 
-def choose_clip(f_idx: int, t: float, tl: dict) -> str:
+def build_smooth_schedule(total_frames: int, fps: int, tl: dict):
+    """
+    Use ONLY the 3 camera-matched 16:9 locked-tripod clips (wave, talk_mid, idle_silent)
+    so there is ZERO sudden zoom/scale jumping!
+    Switch to idle_silent strictly during real pauses between sentences (never mid-sentence micro-cuts).
+    """
     segs = tl["segments"]
-    speaking = tl["speaking"]
-    is_speaking = speaking[min(f_idx, len(speaking) - 1)] == 1
-
     greet, hook, step1, step2, step3, outro = segs
 
-    # 1. Opening warm wave (before first word & during "Merhaba")
-    if t < greet["start"] + 1.05:
-        return "wave"
+    schedule = []
+    for i in range(total_frames):
+        t = i / fps
 
-    # 2. Final goodbye wave ("Hoşça kalın!" + hold before logo)
-    if t >= outro["end"] - 1.25:
-        return "wave"
+        # 1. Opening warm wave before and during "Merhaba"
+        if t < greet["start"] + 1.15:
+            schedule.append("wave")
+            continue
 
-    # 3. Whenever she is SILENT (between sentences or pauses), ALWAYS switch to mouth-closed idle_silent!
-    if not is_speaking:
-        return "idle_silent"
+        # 2. Closing warm goodbye wave ("Hoşça kalın!" until logo)
+        if t >= outro["end"] - 1.35:
+            schedule.append("wave")
+            continue
 
-    # 4. When speaking during Steps 1, 2, 3 -> use pointing-toward-cards clip!
-    if (step1["start"] - 0.15) <= t <= (step3["end"] + 0.15):
-        return "point_talk"
+        # 3. Check if currently inside any spoken segment (with 0.08s soft padding)
+        in_speech = False
+        for s in segs:
+            if (s["start"] - 0.08) <= t <= (s["end"] + 0.08):
+                in_speech = True
+                break
 
-    # 5. Default speaking -> medium talking shot
-    return "talk_mid"
+        schedule.append("talk_mid" if in_speech else "idle_silent")
+
+    return schedule
 
 
 def render():
@@ -60,12 +67,9 @@ def render():
         "talk_mid": load_clip_frames("talk_mid"),
         "idle_silent": load_clip_frames("idle_silent"),
         "wave": load_clip_frames("wave"),
-        "point_talk": load_clip_frames("point_talk"),
     }
-    is_vert = {"talk_mid": False, "idle_silent": False, "wave": False, "point_talk": True}
 
-    # Precompute clip schedule + 5-frame crossfade transitions
-    schedule = [choose_clip(i, i / fps, tl) for i in range(total_frames)]
+    schedule = build_smooth_schedule(total_frames, fps, tl)
 
     ffmpeg_cmd = [
         "ffmpeg", "-y",
@@ -86,10 +90,9 @@ def render():
     ]
     proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
-    # Track per-clip local playback counters so each clip resumes smoothly
     clip_cursor = {k: 0 for k in clips}
     prev_clip = schedule[0]
-    fade_len = 5
+    fade_len = 8  # silky 0.33s crossfade on locked tripod framing
     fade_from = None
     fade_left = 0
 
@@ -111,10 +114,9 @@ def render():
                 fade_from = prev_clip
                 fade_left = fade_len
                 if cur == "wave":
-                    clip_cursor["wave"] = 0  # start wave cleanly from raising hand
+                    clip_cursor["wave"] = 0
                 prev_clip = cur
 
-            # Advance active clip cursor
             cur_frames = clips[cur]
             cur_uri = "file://" + cur_frames[clip_cursor[cur] % len(cur_frames)]
             clip_cursor[cur] += 1
@@ -125,9 +127,9 @@ def render():
                 clip_cursor[fade_from] += 1
                 alpha = 1.0 - (fade_left / (fade_len + 1.0))
                 fade_left -= 1
-                args = [t, from_uri, is_vert[fade_from], cur_uri, is_vert[cur], alpha]
+                args = [t, from_uri, False, cur_uri, False, alpha]
             else:
-                args = [t, cur_uri, is_vert[cur], None, False, 0.0]
+                args = [t, cur_uri, False, None, False, 0.0]
 
             page.evaluate(
                 """async ([t, bUri, bV, tUri, tV, a]) => {
@@ -153,10 +155,9 @@ def render():
     if ret != 0:
         raise RuntimeError(f"ffmpeg failed ({ret}):\n{err}")
 
-    # Print edit summary
     transitions = sum(1 for k in range(1, len(schedule)) if schedule[k] != schedule[k - 1])
     size_mb = os.path.getsize(out_mp4) / (1024 * 1024)
-    print(f"Rendered {out_mp4} ({total_frames} frames @ {fps}fps, {transitions} smart clip transitions, {size_mb:.2f} MB)")
+    print(f"Rendered {out_mp4} ({total_frames} frames @ {fps}fps, {transitions} smooth locked-camera transitions, {size_mb:.2f} MB)")
 
 
 if __name__ == "__main__":
