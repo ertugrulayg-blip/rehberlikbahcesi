@@ -1,0 +1,121 @@
+{
+  "name": "bozkurt",
+  "display_name": "Bozkurt (yan görünüşlü bozkurt; ön görünüşlü ifade kafaları + ağız setiyle)",
+  "units": "sheet_px (sheet.jpg piksel birimi; sprite dosyaları 4x büyük)",
+  "sprite_scale": 4,
+  "stage": { "x": 0.5, "y": 0.42, "scale": 2.6 },
+
+  "parts": {
+    "root": { "parent": null, "attach": [0, 0], "z": 0, "variants": {} },
+
+    "body": { "parent": "root", "attach": [0, 0], "z": 5, "image": "parts/body.png", "anchor": [0.5, 0.5] },
+
+    "tail": {
+      "parent": "body", "attach": [-52, -6], "z": 2, "variant": "a", "rotation": 40,
+      "anchor": [0.5, 0.05],
+      "variants": {
+        "a": { "image": "parts/tail_a.png", "anchor": [0.55, 0.05] },
+        "b": { "image": "parts/tail_b.png", "anchor": [0.6, 0.05] },
+        "c": { "image": "parts/tail_c.png", "anchor": [0.6, 0.05] },
+        "wag": { "image": "parts/tail_wag.png", "anchor": [0.1, 0.4] }
+      }
+    },
+
+    "leg_hind_far": {
+      "parent": "body", "attach": [-34, 16], "z": 3, "variant": "straight", "anchor": [0.5, 0.07],
+      "variants": {
+        "straight": { "image": "parts/leg_hind_b.png", "anchor": [0.5, 0.07] },
+        "straight_b": { "image": "parts/leg_hind_a.png", "anchor": [0.5, 0.07] },
+        "bent": { "image": "parts/leg_hind_bent.png", "anchor": [0.62, 0.08] }
+      }
+    },
+    "leg_hind_near": {
+      "parent": "body", "attach": [-28, 18], "z": 8, "variant": "straight_b", "anchor": [0.5, 0.07],
+      "variants": {
+        "straight": { "image": "parts/leg_hind_b.png", "anchor": [0.5, 0.07] },
+        "straight_b": { "image": "parts/leg_hind_a.png", "anchor": [0.5, 0.07] },
+        "bent": { "image": "parts/leg_hind_bent.png", "anchor": [0.62, 0.08] }
+      }
+    },
+    "leg_front_far": {
+      "parent": "body", "attach": [36, 20], "z": 3, "variant": "straight_b", "anchor": [0.45, 0.06],
+      "variants": {
+        "straight": { "image": "parts/leg_front_a.png", "anchor": [0.45, 0.06] },
+        "straight_b": { "image": "parts/leg_front_b.png", "anchor": [0.45, 0.06] },
+        "bent": { "image": "parts/leg_front_c_bent.png", "anchor": [0.4, 0.07] },
+        "straight_c": { "image": "parts/leg_front_d.png", "anchor": [0.45, 0.06] },
+        "bent_b": { "image": "parts/leg_front_e_bent.png", "anchor": [0.4, 0.07] }
+      }
+    },
+    "leg_front_near": {
+      "parent": "body", "attach": [42, 20], "z": 8, "variant": "straight", "anchor": [0.45, 0.06],
+      "variants": {
+        "straight": { "image": "parts/leg_front_a.png", "anchor": [0.45, 0.06] },
+        "straight_b": { "image": "parts/leg_front_b.png", "anchor": [0.45, 0.06] },
+        "bent": { "image": "parts/leg_front_c_bent.png", "anchor": [0.4, 0.07] },
+        "straight_c": { "image": "parts/leg_front_d.png", "anchor": [0.45, 0.06] },
+        "bent_b": { "image": "parts/leg_front_e_bent.png", "anchor": [0.4, 0.07] }
+      }
+    },
+
+    "head": {
+      "parent": "body", "attach": [46, -14], "z": 10, "variant": "side", "anchor": [0.3, 0.88],
+      "skin_target": [0.42, 0.62, 0.58, 0.7],
+      "variants": {
+        "side": { "image": "parts/head.png", "anchor": [0.3, 0.88] },
+        "front_calm": { "image": "parts/head_calm.png", "anchor": [0.5, 0.9] },
+        "front_alert": { "image": "parts/head_alert.png", "anchor": [0.5, 0.9] },
+        "front_angry": { "image": "parts/head_angry.png", "anchor": [0.5, 0.9] },
+        "howl": { "image": "parts/head_howl.png", "anchor": [0.4, 0.9] },
+        "lick": { "image": "parts/head_lick.png", "anchor": [0.4, 0.9] }
+      }
+    },
+
+    "mouth": {
+      "parent": "head", "attach": [0, -20], "z": 12, "scale": 0.95, "variant": "closed", "visible": false,
+      "anchor": [0.5, 0.5],
+      "match_skin_of": "head",
+      "overlay": { "crop": [0.12, 0.05, 0.88, 0.95], "feather": 3, "skin_sample": [0.1, 0.4, 0.22, 0.7] },
+      "variants": {
+        "closed": "parts/mouth_closed.png",
+        "open_small": "parts/mouth_open_small.png",
+        "open_smile": "parts/mouth_open_smile.png",
+        "teeth_a": "parts/mouth_teeth_a.png",
+        "teeth_b": "parts/mouth_teeth_b.png",
+        "snarl": "parts/mouth_snarl.png",
+        "snarl_wide": "parts/mouth_snarl_wide.png"
+      }
+    }
+  },
+
+  "poses": {
+    "idle": {
+      "head": { "variant": "side" },
+      "mouth": { "visible": false }
+    }
+  },
+
+  "visemes": {
+    "_part": "mouth",
+    "rest": "closed",
+    "M": "closed",
+    "A": "open_smile",
+    "E": "open_small",
+    "I": "teeth_a",
+    "O": "open_small",
+    "U": "open_small",
+    "S": "teeth_a",
+    "L": "teeth_b",
+    "mid": "open_small",
+    "snarl": "snarl"
+  },
+
+  "expressions": {
+    "side": { "head": { "variant": "side" }, "mouth": { "visible": false } },
+    "calm": { "head": { "variant": "front_calm" }, "mouth": { "visible": true } },
+    "alert": { "head": { "variant": "front_alert" }, "mouth": { "visible": true } },
+    "angry": { "head": { "variant": "front_angry" }, "mouth": { "visible": true } },
+    "howl": { "head": { "variant": "howl" }, "mouth": { "visible": false } },
+    "lick": { "head": { "variant": "lick" }, "mouth": { "visible": false } }
+  }
+}

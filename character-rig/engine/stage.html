@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+</head><body>
+<canvas id="c"></canvas>
+<script src="puppet.js"></script>
+<script>
+// render.py tarafından çağrılır:  await window.initPuppet(rig, index, baseUrl, W, H)
+// sonra her kare için window.drawFrame(t, anim, bg)
+window.initPuppet = async (rig, index, base, W, H) => {
+  const c = document.getElementById('c'); c.width = W; c.height = H;
+  window.__W = W; window.__H = H;
+  window.__puppet = await new Puppet(rig, index, base).load();
+  return true;
+};
+window.drawFrame = (t, anim, bg, zoom) => {
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (bg && bg !== 'transparent') { ctx.fillStyle = bg; ctx.fillRect(0, 0, c.width, c.height); }
+  const pose = window.__puppet.poseAt(t, anim);
+  window.__puppet.render(ctx, pose, c.width, c.height, { scale: zoom || 1 });
+  return true;
+};
+</script>
+</body></html>
