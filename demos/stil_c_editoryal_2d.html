@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: #FDF9F3;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: #5E1A3B;
+  }
+  #stage {
+    position: relative; width: 1280px; height: 720px; overflow: hidden;
+    background: #FDF9F3;
+  }
+  /* Risograph tactile grain */
+  #riso-grain {
+    position: absolute; inset: 0; z-index: 95; pointer-events: none;
+    opacity: 0.07; mix-blend-mode: multiply;
+  }
+
+  /* Editorial Top Pill */
+  #ed-badge {
+    position: absolute; top: 26px; left: 36px; z-index: 65;
+    display: flex; align-items: center; gap: 10px;
+    background: #FFFFFF; padding: 8px 18px 8px 10px;
+    border-radius: 999px; border: 2px solid #5E1A3B;
+    box-shadow: 4px 4px 0 #E38A88;
+  }
+  #ed-badge img { width: 30px; height: 30px; border-radius: 50%; }
+  #ed-badge .et1 { font-size: 14px; font-weight: 800; color: #5E1A3B; }
+  #ed-badge .et2 { font-size: 11px; color: #7C5C68; font-weight: 600; }
+
+  /* Full-canvas Editorial SVG World (Organic blobs + Rigged Talking Character + Live Metaphors) */
+  #world-svg {
+    position: absolute; inset: 0; width: 1280px; height: 720px; z-index: 20;
+  }
+
+  /* Right Editorial Typography Overlay */
+  #ed-text-panel {
+    position: absolute; right: 64px; top: 96px; width: 590px; height: 480px; z-index: 35;
+  }
+  .ed-scene {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+    opacity: 0; pointer-events: none;
+  }
+  .ed-tag {
+    display: inline-block; align-self: flex-start;
+    font-size: 13px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 7px 16px; border-radius: 999px; margin-bottom: 18px;
+    border: 2px solid #5E1A3B;
+  }
+  .ed-h1 {
+    font-family: Georgia, serif; font-size: 56px; line-height: 1.1; font-weight: 700;
+    color: #5E1A3B; margin-bottom: 18px;
+  }
+  .ed-h2 {
+    font-family: Georgia, serif; font-size: 44px; line-height: 1.15; font-weight: 700;
+    color: #5E1A3B; margin-bottom: 14px;
+  }
+  .ed-p {
+    font-size: 21px; line-height: 1.48; color: #5E4350; max-width: 520px;
+  }
+
+  /* Progress Dots (Editorial Step Indicator) */
+  #step-dots {
+    position: absolute; right: 64px; top: 38px; z-index: 65;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sdot {
+    width: 14px; height: 14px; border-radius: 999px;
+    background: #EADDD0; border: 2px solid #5E1A3B;
+    transition: none;
+  }
+
+  /* Outro Layer */
+  #ed-outro {
+    position: absolute; inset: 0; z-index: 55;
+    background: #FDF9F3;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+  }
+  #ed-outro img {
+    width: 210px; height: 210px; border-radius: 32px;
+    border: 3px solid #5E1A3B; box-shadow: 10px 10px 0 #F2A679;
+    margin-bottom: 24px;
+  }
+  #ed-outro h2 {
+    font-family: Georgia, serif; font-size: 40px; color: #5E1A3B;
+    text-align: center; line-height: 1.25; margin-bottom: 14px;
+  }
+  #ed-outro .ed-pill {
+    background: #9DB277; color: #FFFFFF; font-size: 16px; font-weight: 800;
+    padding: 9px 24px; border-radius: 999px; border: 2px solid #5E1A3B;
+    box-shadow: 4px 4px 0 #5E1A3B;
+  }
+
+  /* Crisp Editorial Caption Bar */
+  #ed-caption {
+    position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
+    z-index: 75; max-width: 960px; text-align: center;
+  }
+  #ed-caption-inner {
+    display: inline-block; background: #5E1A3B; color: #F5DFD6;
+    border-radius: 16px; padding: 12px 26px;
+    font-size: 21px; font-weight: 700; line-height: 1.35;
+    box-shadow: 0 10px 24px rgba(94, 26, 59, 0.24);
+  }
+  #ed-caption-inner .w-active { color: #FFD782; }
+  #ed-caption-inner .w-past { color: #FFFFFF; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="ed-badge">
+    <img src="assets/logo.png" alt="Logo" />
+    <div>
+      <div class="et1">Stil C • Sıcak Editoryal 2D (Canlı Karakter)</div>
+      <div class="et2">Headspace &amp; TED-Ed Tarzı • Lip-Sync &amp; Mimik</div>
+    </div>
+  </div>
+
+  <!-- Step indicator dots -->
+  <div id="step-dots">
+    <div class="sdot" id="dot0"></div>
+    <div class="sdot" id="dot1"></div>
+    <div class="sdot" id="dot2"></div>
+    <div class="sdot" id="dot3"></div>
+  </div>
+
+  <!-- Main SVG Stage: Organic Blobs + Rigged Female Counselor + Visual Metaphors -->
+  <svg id="world-svg" viewBox="0 0 1280 720">
+    <!-- Organic morphing background blobs -->
+    <path id="bg-blob-left" d="M-40,420 C-40,180 120,80 320,110 C510,140 580,310 530,500 C480,680 180,740 -40,620 Z" fill="#FDEBD9" opacity="0.9"/>
+    <circle id="bg-blob-right" cx="1090" cy="140" r="190" fill="#EFE2F6" opacity="0.72"/>
+    <circle id="bg-blob-br" cx="1160" cy="610" r="160" fill="#E6F0D8" opacity="0.78"/>
+
+    <!-- Self-drawing botanical vine accent -->
+    <path id="vine-path" d="M525 650 Q565 520 535 380 Q510 250 565 130" fill="none" stroke="#9DB277" stroke-width="5" stroke-linecap="round" stroke-dasharray="580" stroke-dashoffset="580"/>
+    <g id="vine-flowers" opacity="0">
+      <circle cx="565" cy="130" r="16" fill="#F2A679" stroke="#5E1A3B" stroke-width="2.5"/>
+      <circle cx="545" cy="142" r="12" fill="#E38A88" stroke="#5E1A3B" stroke-width="2.5"/>
+      <circle cx="585" cy="142" r="12" fill="#BFA0D6" stroke="#5E1A3B" stroke-width="2.5"/>
+      <circle cx="565" cy="136" r="6" fill="#FFD782"/>
+    </g>
+
+    <!-- =================================================== -->
+    <!-- RIGGED 2D FEMALE GUIDANCE COUNSELOR CHARACTER       -->
+    <!-- =================================================== -->
+    <g id="counselor" transform="translate(265, 390)">
+      <!-- Back wavy plum-brown hair -->
+      <g id="hair-back">
+        <path d="M-98,-125 C-135,-60 -132,35 -108,95 C-88,135 88,135 108,95 C132,35 135,-60 98,-125 C65,-185 -65,-185 -98,-125 Z" fill="#4B2237" stroke="#361426" stroke-width="3.5"/>
+      </g>
+
+      <!-- Torso & Cozy Sage Cardigan (breathing) -->
+      <g id="torso">
+        <!-- Cream blouse inner -->
+        <path d="M-48,80 L48,80 L65,280 L-65,280 Z" fill="#FFFDF8" stroke="#5E1A3B" stroke-width="3.5"/>
+        <!-- Sage cardigan left & right -->
+        <path d="M-128,118 C-112,86 -72,78 -44,82 L-22,280 L-145,280 Z" fill="#9DB277" stroke="#5E1A3B" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M128,118 C112,86 72,78 44,82 L22,280 L145,280 Z" fill="#9DB277" stroke="#5E1A3B" stroke-width="3.5" stroke-linejoin="round"/>
+        <!-- Cardigan buttons -->
+        <circle cx="-26" cy="150" r="5" fill="#5E1A3B"/>
+        <circle cx="-22" cy="195" r="5" fill="#5E1A3B"/>
+        <circle cx="-18" cy="240" r="5" fill="#5E1A3B"/>
+        <!-- Left resting arm -->
+        <path d="M-126,120 C-158,175 -154,235 -115,270 L-72,250 C-95,220 -96,178 -82,145 Z" fill="#9DB277" stroke="#5E1A3B" stroke-width="3.5" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Animated Gesturing Right Arm & Hand -->
+      <g id="right-arm" transform="translate(106, 132)">
+        <path d="M-10,-10 C42,15 88,-5 128,-38 L142,-12 C96,30 38,52 -20,25 Z" fill="#9DB277" stroke="#5E1A3B" stroke-width="3.5" stroke-linejoin="round"/>
+        <!-- Expressive Open Hand -->
+        <g transform="translate(136, -28) rotate(-18)">
+          <path d="M0,0 C16,-14 38,-14 44,-2 C48,6 34,14 22,15 C32,20 26,30 14,28 C4,26 -6,16 -4,6 Z" fill="#F8C8A8" stroke="#5E1A3B" stroke-width="3" stroke-linejoin="round"/>
+        </g>
+      </g>
+
+      <!-- Neck & Head Group (tilts gently while talking) -->
+      <g id="head-group" transform="translate(0, -10)">
+        <!-- Neck -->
+        <rect x="-22" y="45" width="44" height="52" rx="18" fill="#F2BA96" stroke="#5E1A3B" stroke-width="3.5"/>
+        <!-- Ears -->
+        <circle cx="-78" cy="-18" r="15" fill="#F8C8A8" stroke="#5E1A3B" stroke-width="3.2"/>
+        <circle cx="78" cy="-18" r="15" fill="#F8C8A8" stroke="#5E1A3B" stroke-width="3.2"/>
+        <!-- Face -->
+        <path d="M-76,-58 C-76,-126 76,-126 76,-58 C76,18 46,62 0,62 C-46,62 -76,18 -76,-58 Z" fill="#FAD0B4" stroke="#5E1A3B" stroke-width="3.5"/>
+        <!-- Rosy Cheeks -->
+        <ellipse cx="-44" cy="2" rx="16" ry="9" fill="#E38A88" opacity="0.48"/>
+        <ellipse cx="44" cy="2" rx="16" ry="9" fill="#E38A88" opacity="0.48"/>
+
+        <!-- Eyebrows -->
+        <path id="brow-l" d="M-46,-46 Q-30,-56 -14,-48" fill="none" stroke="#4B2237" stroke-width="4.5" stroke-linecap="round"/>
+        <path id="brow-r" d="M14,-48 Q30,-56 46,-46" fill="none" stroke="#4B2237" stroke-width="4.5" stroke-linecap="round"/>
+
+        <!-- Eyes (with animated blink scaleY) -->
+        <g id="eye-l" transform="translate(-30, -24)">
+          <ellipse cx="0" cy="0" rx="7.5" ry="9" fill="#3B182A"/>
+          <circle cx="-2.5" cy="-3" r="2.6" fill="#FFFFFF"/>
+        </g>
+        <g id="eye-r" transform="translate(30, -24)">
+          <ellipse cx="0" cy="0" rx="7.5" ry="9" fill="#3B182A"/>
+          <circle cx="-2.5" cy="-3" r="2.6" fill="#FFFFFF"/>
+        </g>
+
+        <!-- Nose -->
+        <path d="M0,-22 Q6,-4 0,4" fill="none" stroke="#C58B6D" stroke-width="3.2" stroke-linecap="round"/>
+
+        <!-- Audio-Synced Animated Mouth (Lip-Sync!) -->
+        <g id="mouth-group" transform="translate(0, 24)">
+          <path id="mouth-smile" d="M-22,-2 Q0,14 22,-2" fill="none" stroke="#5E1A3B" stroke-width="4" stroke-linecap="round"/>
+          <path id="mouth-open" d="M-20,-3 Q0,22 20,-3 Q0,4 -20,-3 Z" fill="#8C2C4B" stroke="#5E1A3B" stroke-width="3" opacity="0"/>
+          <path id="mouth-teeth" d="M-13,-1 Q0,4 13,-1" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
+        </g>
+
+        <!-- Front Hair Bangs & Swoop -->
+        <path d="M-84,-64 C-80,-142 82,-146 86,-62 C54,-92 18,-102 -12,-82 C-38,-65 -60,-62 -84,-64 Z" fill="#4B2237" stroke="#361426" stroke-width="3.5" stroke-linejoin="round"/>
+        <!-- Hair highlight -->
+        <path d="M-38,-112 Q0,-126 38,-108" fill="none" stroke="#763A57" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+      </g>
+    </g>
+
+    <!-- =================================================== -->
+    <!-- VISUAL METAPHORS FOR STEPS 1, 2, 3 (RIGHT-TOP)      -->
+    <!-- =================================================== -->
+    <!-- Step 1 Visual: Expanding Breathing Circles -->
+    <g id="vis-step1" transform="translate(950, 445)" opacity="0">
+      <circle id="br-c3" cx="0" cy="0" r="105" fill="#F2A679" opacity="0.20"/>
+      <circle id="br-c2" cx="0" cy="0" r="74" fill="#F2A679" opacity="0.35"/>
+      <circle id="br-c1" cx="0" cy="0" r="46" fill="#F2A679" stroke="#5E1A3B" stroke-width="3"/>
+      <text x="0" y="7" text-anchor="middle" fill="#5E1A3B" font-size="18" font-weight="800" id="br-label">NEFES</text>
+    </g>
+
+    <!-- Step 2 Visual: Floating Emotion Bubbles Settling -->
+    <g id="vis-step2" transform="translate(950, 445)" opacity="0">
+      <g id="emo1"><circle cx="-110" cy="-12" r="40" fill="#F6D5D4" stroke="#5E1A3B" stroke-width="2.5"/><text x="-110" y="-6" text-anchor="middle" font-size="14" font-weight="800" fill="#5E1A3B">Öfke</text></g>
+      <g id="emo2"><circle cx="110" cy="-8" r="44" fill="#E8D8F3" stroke="#5E1A3B" stroke-width="2.5"/><text x="110" y="-2" text-anchor="middle" font-size="14" font-weight="800" fill="#5E1A3B">Üzüntü</text></g>
+      <g id="emo3"><circle cx="0" cy="0" r="56" fill="#E38A88" stroke="#5E1A3B" stroke-width="3"/><text x="0" y="-4" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">“Seni</text><text x="0" y="16" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">anlıyorum”</text></g>
+    </g>
+
+    <!-- Step 3 Visual: Blooming Solution Flower -->
+    <g id="vis-step3" transform="translate(950, 455)" opacity="0">
+      <path d="M0,75 Q0,20 0,-10" stroke="#6B8245" stroke-width="7" stroke-linecap="round"/>
+      <path d="M0,38 Q-44,32 -52,6 Q-18,6 0,28" fill="#9DB277" stroke="#5E1A3B" stroke-width="2.5"/>
+      <path d="M0,34 Q44,28 52,2 Q18,2 0,24" fill="#9DB277" stroke="#5E1A3B" stroke-width="2.5"/>
+      <g id="bloom-head">
+        <circle cx="0" cy="-32" r="24" fill="#F2A679" stroke="#5E1A3B" stroke-width="2.5"/>
+        <circle cx="-26" cy="-14" r="21" fill="#E38A88" stroke="#5E1A3B" stroke-width="2.5"/>
+        <circle cx="26" cy="-14" r="21" fill="#BFA0D6" stroke="#5E1A3B" stroke-width="2.5"/>
+        <circle cx="0" cy="-16" r="13" fill="#FFD782" stroke="#5E1A3B" stroke-width="2.5"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Right Editorial Text Scenes -->
+  <div id="ed-text-panel">
+    <div class="ed-scene" id="sc-intro">
+      <div class="ed-tag" style="background:#FDEBD9;color:#5E1A3B;">REHBERLİK BAHÇESİ • ANA KANAL</div>
+      <div class="ed-h1">Öfke Anında<br/>3 Altın Adım</div>
+      <div class="ed-p">Çocuklar, veliler ve öğretmenler için sıcak, sade ve akılda kalıcı görsel anlatım.</div>
+    </div>
+
+    <div class="ed-scene" id="sc-1" style="justify-content:flex-start;padding-top:24px;">
+      <div class="ed-tag" style="background:#FDEBD9;color:#5E1A3B;">01 / 03 • SAKİNLEŞ</div>
+      <div class="ed-h2">Dur ve Derin Nefes Al</div>
+      <div class="ed-p">Nasihatten önce bedeni sakinleştiren ortak bir nefes molası verin.</div>
+    </div>
+
+    <div class="ed-scene" id="sc-2" style="justify-content:flex-start;padding-top:24px;">
+      <div class="ed-tag" style="background:#EFE2F6;color:#5E1A3B;">02 / 03 • EMPATİ</div>
+      <div class="ed-h2">Duyguyu Adlandır</div>
+      <div class="ed-p">Çocuğun yaşadığı duyguyu yargılamadan isimlendirmek fırtınayı yarı yarıya hafifletir.</div>
+    </div>
+
+    <div class="ed-scene" id="sc-3" style="justify-content:flex-start;padding-top:24px;">
+      <div class="ed-tag" style="background:#E6F0D8;color:#5E1A3B;">03 / 03 • ÇÖZÜM</div>
+      <div class="ed-h2">Birlikte Çözüm Ara</div>
+      <div class="ed-p">Sakinlik geri geldiğinde çocuğun fikrini alarak güven bağını güçlendirin.</div>
+    </div>
+  </div>
+
+  <!-- Outro Editorial Card -->
+  <div id="ed-outro">
+    <img src="assets/logo.png" alt="Rehberlik Bahçesi" />
+    <h2>“Küçük bir anlayış,<br/>büyük bir güven büyütür.”</h2>
+    <div class="ed-pill">Rehberlik Bahçesi • Stil C: Sıcak Editoryal 2D</div>
+  </div>
+
+  <!-- Synced Caption -->
+  <div id="ed-caption">
+    <div id="ed-caption-inner"></div>
+  </div>
+
+  <svg id="riso-grain" width="1280" height="720">
+    <filter id="risoNoise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+    <rect width="1280" height="720" filter="url(#risoNoise)"/>
+  </svg>
+</div>
+
+<script>
+let TL = null;
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function easeOutCubic(x) { x = clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); }
+function easeOutBack(x) {
+  x = clamp(x, 0, 1);
+  const c1 = 1.6, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+
+window.initScene = function(tl) { TL = tl; };
+
+function getVoiceEnergy(t) {
+  if (!TL || !TL.envelope) return 0;
+  const idx = Math.floor(t * TL.fps);
+  return TL.envelope[clamp(idx, 0, TL.envelope.length - 1)] || 0;
+}
+
+function updateCaptions(t) {
+  const box = document.getElementById('ed-caption-inner');
+  if (!TL) return;
+  let activeSeg = null;
+  for (const s of TL.segments) {
+    if (t >= s.start - 0.15 && t <= s.end + 0.35) { activeSeg = s; break; }
+  }
+  if (!activeSeg) { box.style.opacity = 0; return; }
+  box.style.opacity = 1;
+  const words = activeSeg.words;
+  let curIdx = 0;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].start) curIdx = i;
+  }
+  const chunkSize = 10;
+  const chunkStart = Math.floor(curIdx / chunkSize) * chunkSize;
+  const slice = words.slice(chunkStart, chunkStart + chunkSize);
+  box.innerHTML = slice.map(w => {
+    if (t >= w.start && t <= w.end + 0.1) return `<span class="w-active">${w.text}</span>`;
+    if (t > w.end + 0.1) return `<span class="w-past">${w.text}</span>`;
+    return `<span>${w.text}</span>`;
+  }).join(' ');
+}
+
+window.renderFrame = function(t) {
+  if (!TL) return;
+  const seg1 = TL.segments[1];
+  const seg2 = TL.segments[2];
+  const seg3 = TL.segments[3];
+  const segOutro = TL.segments[4];
+
+  const energy = getVoiceEnergy(t);
+
+  // 1. RIGGED CHARACTER ANIMATION (breathing, head tilt, blinking, lip-sync, gesturing!)
+  const breatheY = Math.sin(t * 2.1) * 3.5;
+  document.getElementById('counselor').setAttribute('transform', `translate(265, ${(392 + breatheY).toFixed(1)})`);
+
+  // Expressive head tilt while speaking
+  const headTilt = Math.sin(t * 1.4) * 3.2 + energy * Math.sin(t * 7.5) * 2.5;
+  const headBob = -energy * 3.5;
+  document.getElementById('head-group').setAttribute('transform', `translate(0, ${(-10 + headBob).toFixed(1)}) rotate(${headTilt.toFixed(2)})`);
+
+  // Natural eye blinking every 3.2s
+  const blinkPhase = t % 3.2;
+  let eyeScaleY = 1.0;
+  if (blinkPhase > 2.95 && blinkPhase < 3.12) {
+    const bp = (blinkPhase - 2.95) / 0.17;
+    eyeScaleY = Math.max(0.08, Math.abs(Math.cos(bp * Math.PI)));
+  }
+  document.getElementById('eye-l').setAttribute('transform', `translate(-30, -24) scale(1, ${eyeScaleY.toFixed(2)})`);
+  document.getElementById('eye-r').setAttribute('transform', `translate(30, -24) scale(1, ${eyeScaleY.toFixed(2)})`);
+
+  // Audio-reactive lip-sync!
+  const mouthOpen = clamp(energy * 1.35, 0, 1);
+  if (mouthOpen > 0.16) {
+    document.getElementById('mouth-smile').setAttribute('opacity', '0');
+    const mOpen = document.getElementById('mouth-open');
+    mOpen.setAttribute('opacity', '1');
+    const h = 8 + mouthOpen * 16;
+    const w = 16 + mouthOpen * 6;
+    mOpen.setAttribute('d', `M-${w.toFixed(1)},-3 Q0,${h.toFixed(1)} ${w.toFixed(1)},-3 Q0,4 -${w.toFixed(1)},-3 Z`);
+    document.getElementById('mouth-teeth').setAttribute('opacity', mouthOpen > 0.35 ? '0.9' : '0');
+  } else {
+    document.getElementById('mouth-smile').setAttribute('opacity', '1');
+    document.getElementById('mouth-open').setAttribute('opacity', '0');
+    document.getElementById('mouth-teeth').setAttribute('opacity', '0');
+  }
+
+  // Expressive gesturing right arm (waves warmly on intro, points/emphasizes on steps)
+  const armWave = Math.sin(t * 2.8) * 7 + energy * Math.sin(t * 6.5) * 9;
+  document.getElementById('right-arm').setAttribute('transform', `translate(106, 132) rotate(${(-6 + armWave).toFixed(2)})`);
+
+  // Self-drawing botanical vine
+  const vineP = easeOutCubic((t - 0.5) / 2.0);
+  document.getElementById('vine-path').setAttribute('stroke-dashoffset', (580 * (1 - vineP)).toFixed(1));
+  const flP = easeOutBack((t - 2.1) / 0.7);
+  document.getElementById('vine-flowers').setAttribute('opacity', clamp(flP, 0, 1).toFixed(2));
+
+  // Scene switching (Intro -> Step 1 -> Step 2 -> Step 3 -> Outro)
+  let activeIdx = 0;
+  if (t >= segOutro.start - 0.15) activeIdx = 4;
+  else if (t >= seg3.start - 0.15) activeIdx = 3;
+  else if (t >= seg2.start - 0.15) activeIdx = 2;
+  else if (t >= seg1.start - 0.15) activeIdx = 1;
+
+  // Step dots
+  for (let i = 0; i < 4; i++) {
+    const dot = document.getElementById('dot' + i);
+    const isAct = (i === activeIdx);
+    dot.style.width = isAct ? '34px' : '14px';
+    dot.style.background = isAct ? '#F2A679' : (i < activeIdx ? '#9DB277' : '#EADDD0');
+  }
+
+  const sceneConfigs = [
+    { id: 'sc-intro', start: 0.1, end: seg1.start - 0.15 },
+    { id: 'sc-1', start: seg1.start - 0.15, end: seg2.start - 0.15 },
+    { id: 'sc-2', start: seg2.start - 0.15, end: seg3.start - 0.15 },
+    { id: 'sc-3', start: seg3.start - 0.15, end: segOutro.start - 0.15 },
+  ];
+  sceneConfigs.forEach(sc => {
+    const el = document.getElementById(sc.id);
+    const inP = easeOutCubic((t - sc.start) / 0.45);
+    const outP = clamp((sc.end - t) / 0.3, 0, 1);
+    const a = Math.min(inP, outP);
+    el.style.opacity = a;
+    el.style.transform = `translateY(${((1 - inP) * 28).toFixed(1)}px)`;
+  });
+
+  // Step 1 Visual: Expanding/Contracting Breathing Rings
+  const v1In = easeOutBack((t - (seg1.start - 0.1)) / 0.55);
+  const v1Out = clamp((seg2.start - 0.15 - t) / 0.3, 0, 1);
+  document.getElementById('vis-step1').setAttribute('opacity', Math.min(clamp(v1In,0,1), v1Out).toFixed(2));
+  const breathCycle = 0.5 + 0.5 * Math.sin((t - seg1.start) * 2.2);
+  document.getElementById('br-c3').setAttribute('r', (88 + breathCycle * 30).toFixed(1));
+  document.getElementById('br-c2').setAttribute('r', (62 + breathCycle * 20).toFixed(1));
+  document.getElementById('br-c1').setAttribute('r', (44 + breathCycle * 9).toFixed(1));
+  document.getElementById('br-label').textContent = breathCycle > 0.5 ? 'NEFES AL' : 'YAVAŞÇA VER';
+
+  // Step 2 Visual: Emotion Bubbles
+  const v2In = easeOutBack((t - (seg2.start - 0.1)) / 0.55);
+  const v2Out = clamp((seg3.start - 0.15 - t) / 0.3, 0, 1);
+  document.getElementById('vis-step2').setAttribute('opacity', Math.min(clamp(v2In,0,1), v2Out).toFixed(2));
+  document.getElementById('emo1').setAttribute('transform', `translate(0, ${(Math.sin(t * 2.5) * 9).toFixed(1)})`);
+  document.getElementById('emo2').setAttribute('transform', `translate(0, ${(Math.cos(t * 2.3) * 9).toFixed(1)})`);
+  document.getElementById('emo3').setAttribute('transform', `scale(${(0.95 + Math.sin(t * 3) * 0.05).toFixed(3)})`);
+
+  // Step 3 Visual: Blooming Solution Flower
+  const v3In = easeOutBack((t - (seg3.start - 0.1)) / 0.6);
+  const v3Out = clamp((segOutro.start - 0.15 - t) / 0.3, 0, 1);
+  document.getElementById('vis-step3').setAttribute('opacity', Math.min(clamp(v3In,0,1), v3Out).toFixed(2));
+  const bScale = 0.55 + clamp(v3In, 0, 1.08) * 0.5;
+  document.getElementById('bloom-head').setAttribute('transform', `scale(${bScale.toFixed(3)}) rotate(${(Math.sin(t * 2) * 5).toFixed(1)})`);
+
+  // Outro
+  const outEl = document.getElementById('ed-outro');
+  const outP = easeOutCubic((t - (segOutro.start - 0.15)) / 0.55);
+  outEl.style.opacity = outP;
+  outEl.style.transform = `scale(${(0.94 + outP * 0.06).toFixed(3)})`;
+
+  updateCaptions(t);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: #F4EBDD;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: #5E1A3B;
+  }
+  #stage {
+    position: relative; width: 1280px; height: 720px; overflow: hidden;
+    background: #F4EBDD;
+  }
+  #cardstock-grain {
+    position: absolute; inset: 0; z-index: 95; pointer-events: none;
+    opacity: 0.12; mix-blend-mode: multiply;
+  }
+  #shadowbox-frame {
+    position: absolute; inset: 0; z-index: 80; pointer-events: none;
+    box-shadow: inset 0 0 65px rgba(72, 42, 32, 0.24);
+    border: 14px solid #EFE4D3;
+  }
+  #diorama-svg {
+    position: absolute; inset: 0; width: 1280px; height: 720px; z-index: 15;
+  }
+
+  /* Top-left Craft Tag */
+  #craft-tag {
+    position: absolute; top: 28px; left: 34px; z-index: 70;
+    display: flex; align-items: center; gap: 10px;
+    background: #FFF9EE; padding: 9px 18px 9px 12px;
+    border-radius: 10px; border: 2px dashed #C7A88B;
+    box-shadow: 4px 6px 0px rgba(94, 26, 59, 0.14);
+  }
+  #craft-tag img { width: 32px; height: 32px; border-radius: 8px; }
+  #craft-tag .t1 { font-size: 14px; font-weight: 800; color: #5E1A3B; }
+  #craft-tag .t2 { font-size: 11px; color: #7E6254; }
+
+  /* Hanging Cardboard Intro Sign */
+  #intro-sign {
+    position: absolute; right: 62px; top: 82px; width: 560px; z-index: 35;
+    transform-origin: 50% 0%;
+  }
+  .string-l, .string-r {
+    position: absolute; top: -90px; width: 3px; height: 105px; background: #B99778;
+  }
+  .string-l { left: 72px; } .string-r { right: 72px; }
+  .sign-board {
+    position: relative; background: #FFFDF8;
+    border-radius: 18px; padding: 34px 36px;
+    border: 4px solid #E5D4BE;
+    box-shadow: 0 14px 0 #DFCBB2, 0 22px 28px rgba(72,42,32,0.22);
+  }
+  .brad {
+    position: absolute; width: 14px; height: 14px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #FCE2A6, #C98B42);
+    box-shadow: 1px 2px 3px rgba(0,0,0,0.3);
+  }
+  .sign-kicker {
+    display: inline-block; background: #9DB277; color: #FFFDF8;
+    font-size: 13px; font-weight: 800; letter-spacing: 1.4px;
+    padding: 6px 14px; border-radius: 6px; margin-bottom: 14px;
+    box-shadow: 2px 3px 0 rgba(72,42,32,0.18);
+  }
+  .sign-title {
+    font-family: Georgia, serif; font-size: 48px; line-height: 1.14;
+    color: #5E1A3B; margin-bottom: 14px;
+  }
+  .sign-desc { font-size: 19px; color: #674F58; line-height: 1.45; }
+
+  /* Pull-Tab Cardboard Mechanism Cards */
+  #tabs-stage {
+    position: absolute; right: 44px; top: 88px; width: 590px; height: 500px; z-index: 35;
+    display: flex; flex-direction: column; justify-content: center; gap: 22px;
+  }
+  .pull-tab {
+    position: relative; display: flex; align-items: center; gap: 20px;
+    padding: 20px 26px 20px 24px; border-radius: 18px 8px 8px 18px;
+    box-shadow: 0 8px 0 rgba(72,42,32,0.14), 8px 14px 20px rgba(72,42,32,0.2);
+    transform-origin: right center;
+  }
+  .pull-tab .tab-ear {
+    position: absolute; right: -26px; top: 50%; transform: translateY(-50%);
+    width: 28px; height: 54px; border-radius: 0 12px 12px 0;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 4px 5px 8px rgba(72,42,32,0.18);
+  }
+  .pull-tab .tab-ear::after {
+    content: ""; width: 10px; height: 10px; border-radius: 50%;
+    background: #F6EFE4; box-shadow: inset 1px 1px 2px rgba(0,0,0,0.25);
+  }
+  .tab-badge {
+    width: 78px; height: 78px; flex-shrink: 0; border-radius: 50%;
+    background: #FFFDF8; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 5px 0 rgba(72,42,32,0.15), 2px 6px 10px rgba(72,42,32,0.18);
+  }
+  .tab-num { font-size: 13px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; opacity: 0.85; margin-bottom: 3px; }
+  .tab-title { font-family: Georgia, serif; font-size: 27px; font-weight: 700; color: #5E1A3B; margin-bottom: 4px; }
+  .tab-sub { font-size: 15.5px; color: #553F48; line-height: 1.32; }
+
+  /* Outro Pop-Up Paper Diorama */
+  #outro-diorama {
+    position: absolute; inset: 0; z-index: 60;
+    background: #F6EFE4;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+  }
+  .popup-card {
+    background: #FFFDF8; padding: 36px 56px; border-radius: 26px;
+    border: 4px solid #E5D4BE;
+    box-shadow: 0 14px 0 #DFCBB2, 0 26px 40px rgba(72,42,32,0.22);
+    text-align: center;
+  }
+  .popup-card img {
+    width: 200px; height: 200px; border-radius: 24px; margin-bottom: 18px;
+    filter: drop-shadow(0 8px 12px rgba(72,42,32,0.18));
+  }
+  .popup-quote {
+    font-family: Georgia, serif; font-size: 36px; font-weight: 700;
+    color: #5E1A3B; line-height: 1.25; margin-bottom: 12px;
+  }
+  .popup-ribbon {
+    display: inline-block; background: #9DB277; color: #FFFDF8;
+    font-size: 16px; font-weight: 800; padding: 8px 22px; border-radius: 8px;
+    box-shadow: 3px 4px 0 rgba(72,42,32,0.18);
+  }
+
+  #caption-strip {
+    position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
+    z-index: 75; max-width: 960px; text-align: center;
+  }
+  #caption-inner {
+    display: inline-block; background: #FFFDF7;
+    border: 2.5px solid #D9C3A9; border-radius: 10px;
+    padding: 11px 24px; box-shadow: 4px 6px 0 rgba(72,42,32,0.18);
+    font-size: 21px; font-weight: 700; color: #8A737C;
+  }
+  #caption-inner .w-active { color: #5E1A3B; background: #FCE6D2; padding: 1px 5px; border-radius: 4px; }
+  #caption-inner .w-past { color: #5E1A3B; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- MULTI-PLANE PAPERCRAFT DIORAMA + LIVE HINGED PAPER PUPPET COUNSELOR -->
+  <svg id="diorama-svg" viewBox="0 0 1280 720">
+    <defs>
+      <!-- Realistic layered cardstock shadow -->
+      <filter id="paperShadow" x="-15%" y="-15%" width="135%" height="135%">
+        <feDropShadow dx="4" dy="7" stdDeviation="4.5" flood-color="#482A20" flood-opacity="0.24"/>
+      </filter>
+      <filter id="deepShadow" x="-18%" y="-18%" width="140%" height="140%">
+        <feDropShadow dx="7" dy="11" stdDeviation="6.5" flood-color="#482A20" flood-opacity="0.28"/>
+      </filter>
+      <radialGradient id="brassBrad" cx="35%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#FCE4A8"/>
+        <stop offset="100%" stop-color="#C4843A"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Plane 1: Far Background Cream Cardstock Wall & Kraft Floor -->
+    <rect x="0" y="0" width="1280" height="585" fill="#F5EDE0"/>
+    <rect x="0" y="585" width="1280" height="135" fill="#DFC3A1"/>
+    <line x1="0" y1="585" x2="1280" y2="585" stroke="#C7A57F" stroke-width="4"/>
+
+    <!-- Plane 2: Cutout Classroom Window with Sliding Paper Clouds on Tracks! -->
+    <g filter="url(#paperShadow)">
+      <rect x="52" y="106" width="218" height="196" rx="8" fill="#BBD9E6"/>
+      <g id="paper-cloud-1" transform="translate(80, 152)">
+        <path d="M0,18 Q12,0 28,8 Q42,-4 56,10 Q70,8 70,22 L0,22 Z" fill="#FFFDF8" filter="url(#paperShadow)"/>
+      </g>
+      <!-- Paper tree hill inside window -->
+      <path d="M52,302 Q130,248 270,275 L270,302 Z" fill="#9DB277"/>
+      <!-- Window frame cutout -->
+      <path d="M40,94 H282 V314 H40 Z M58,112 V296 H264 V112 Z" fill="#EFE2CE" fill-rule="evenodd"/>
+      <rect x="156" y="110" width="10" height="188" fill="#EFE2CE"/>
+      <rect x="56" y="200" width="210" height="10" fill="#EFE2CE"/>
+      <rect x="34" y="88" width="254" height="14" rx="4" fill="#E9A984"/>
+    </g>
+
+    <!-- Cardboard Bookshelf on left -->
+    <g filter="url(#paperShadow)">
+      <rect x="32" y="346" width="142" height="240" rx="6" fill="#D5B28B"/>
+      <rect x="44" y="362" width="118" height="56" fill="#B9936D"/>
+      <rect x="44" y="434" width="118" height="56" fill="#B9936D"/>
+      <rect x="52" y="374" width="18" height="44" rx="2" fill="#E38A88"/>
+      <rect x="74" y="380" width="16" height="38" rx="2" fill="#9DB277"/>
+      <rect x="94" y="370" width="20" height="48" rx="2" fill="#BFA0D6"/>
+      <rect x="54" y="446" width="20" height="44" rx="2" fill="#F2A679"/>
+      <rect x="78" y="452" width="18" height="38" rx="2" fill="#6F3753"/>
+    </g>
+
+    <!-- Plane 3: Layered Torn-Paper Cutout Right Wall -->
+    <g filter="url(#deepShadow)">
+      <path d="M635 0 L1280 0 L1280 720 L615 720 Q588 560 622 410 Q654 260 608 130 Z" fill="#EFE4D3"/>
+      <path d="M662 0 L1280 0 L1280 720 L642 720 Q620 560 650 410 Q678 260 638 130 Z" fill="#FAF4EA"/>
+    </g>
+
+    <!-- =========================================================== -->
+    <!-- LIVE 12FPS HINGED PAPERCRAFT PUPPET COUNSELOR CHARACTER     -->
+    <!-- =========================================================== -->
+    <g id="paper-puppet" transform="translate(306, 404)">
+      <!-- Back Layered Plum Cardstock Hair -->
+      <g id="pp-hair-back" filter="url(#paperShadow)">
+        <path d="M-92,-124 C-130,-60 -126,28 -102,86 C-76,120 76,120 102,86 C126,28 130,-60 92,-124 C56,-178 -56,-178 -92,-124 Z" fill="#5B2440"/>
+      </g>
+
+      <!-- Layered Cardigan & Cream Shirt Body -->
+      <g id="pp-body" filter="url(#paperShadow)">
+        <!-- Cream textured cardstock shirt -->
+        <path d="M-46,78 L46,78 L60,260 L-60,260 Z" fill="#FAF0DF"/>
+        <!-- Plum trousers -->
+        <rect x="-78" y="246" width="156" height="80" fill="#5E1A3B"/>
+        <!-- Left & Right Layered Sage Cardigan Panels -->
+        <path d="M-122,116 C-108,82 -70,74 -40,78 L-26,256 L-124,256 Z" fill="#A5B886"/>
+        <path d="M122,116 C108,82 70,74 40,78 L26,256 L124,256 Z" fill="#A5B886"/>
+        <!-- Cut-paper pockets with shadow -->
+        <rect x="-106" y="192" width="44" height="44" rx="6" fill="#96AA76" filter="url(#paperShadow)"/>
+        <rect x="62" y="192" width="44" height="44" rx="6" fill="#96AA76" filter="url(#paperShadow)"/>
+        <!-- Left cardboard arm -->
+        <path d="M-120,118 C-146,174 -146,232 -128,274 L-94,268 C-104,228 -100,178 -86,144 Z" fill="#9BB07C" filter="url(#paperShadow)"/>
+        <path d="M-126,272 C-132,292 -118,308 -106,304 C-94,300 -90,282 -96,268 Z" fill="#F2C8A8"/>
+      </g>
+
+      <!-- HINGED RIGHT CARDBOARD ARM (pivots on visible brass brad!) -->
+      <g id="pp-right-arm" transform="translate(102, 128)" filter="url(#paperShadow)">
+        <path d="M-10,-14 C44,12 92,-12 132,-46 L146,-22 C100,26 42,48 -18,22 Z" fill="#9BB07C"/>
+        <!-- Cutout paper hand -->
+        <g transform="translate(138, -34) rotate(-22)">
+          <path d="M0,0 C16,-14 38,-14 44,-2 C48,6 34,14 22,15 C32,20 26,29 14,27 C4,25 -6,16 -4,6 Z" fill="#F2C8A8"/>
+        </g>
+        <!-- Brass paper-brad joint! -->
+        <circle cx="0" cy="4" r="6.5" fill="url(#brassBrad)"/>
+      </g>
+
+      <!-- HINGED PAPER HEAD (tilts, blinks & flip-card lip-syncs at 12fps!) -->
+      <g id="pp-head" transform="translate(0, -10)">
+        <!-- Cardboard neck -->
+        <rect x="-20" y="42" width="40" height="48" rx="14" fill="#E3B390" filter="url(#paperShadow)"/>
+        <!-- Cutout ears -->
+        <circle cx="-72" cy="-16" r="14" fill="#F2C8A8" filter="url(#paperShadow)"/>
+        <circle cx="72" cy="-16" r="14" fill="#F2C8A8" filter="url(#paperShadow)"/>
+        <!-- Main Face Cardstock Cutout -->
+        <path d="M-72,-56 C-72,-122 72,-122 72,-56 C72,18 44,60 0,60 C-44,60 -72,18 -72,-56 Z" fill="#F4CBAE" filter="url(#paperShadow)"/>
+        <!-- Cut-paper oval blush circles -->
+        <ellipse cx="-42" cy="4" rx="16" ry="10" fill="#E38A88" opacity="0.65"/>
+        <ellipse cx="42" cy="4" rx="16" ry="10" fill="#E38A88" opacity="0.65"/>
+        <!-- Cut-paper eyebrows -->
+        <rect x="-44" y="-48" width="24" height="6" rx="3" transform="rotate(-8 -32 -45)" fill="#5B2440"/>
+        <rect x="20" y="-48" width="24" height="6" rx="3" transform="rotate(8 32 -45)" fill="#5B2440"/>
+        <!-- Cut-paper eyes (stepped stop-motion blink!) -->
+        <g id="pp-eye-l" transform="translate(-28, -22)">
+          <ellipse cx="0" cy="0" rx="7" ry="10" fill="#461B31"/>
+          <circle cx="-2" cy="-3" r="2.2" fill="#FFFDF8"/>
+        </g>
+        <g id="pp-eye-r" transform="translate(28, -22)">
+          <ellipse cx="0" cy="0" rx="7" ry="10" fill="#461B31"/>
+          <circle cx="-2" cy="-3" r="2.2" fill="#FFFDF8"/>
+        </g>
+        <!-- Paper nose triangle -->
+        <path d="M0,-18 L7,2 L-4,2 Z" fill="#E0B08E"/>
+        <!-- STOP-MOTION FLIP-CARD MOUTH (3 discrete paper cutouts!) -->
+        <g transform="translate(0, 24)">
+          <path id="pp-m0" d="M-20,-2 Q0,14 20,-2 Q0,5 -20,-2 Z" fill="#FFFDF8" stroke="#8C3B4B" stroke-width="2.5"/>
+          <ellipse id="pp-m1" cx="0" cy="4" rx="13" ry="8" fill="#8C3B4B" stroke="#5E1A3B" stroke-width="2" opacity="0"/>
+          <path id="pp-m2" d="M-19,-3 Q0,22 19,-3 Z" fill="#8C3B4B" stroke="#5E1A3B" stroke-width="2" opacity="0"/>
+        </g>
+        <!-- Front Layered Plum Hair Bangs -->
+        <path d="M-80,-58 C-74,-138 78,-140 80,-58 C46,-88 12,-96 -14,-74 C-42,-60 -62,-56 -80,-58 Z" fill="#682B4B" filter="url(#paperShadow)"/>
+      </g>
+    </g>
+
+    <!-- Plane 4: Foreground Layered Paper Flowers & Leaves (Depth Occluders) -->
+    <g id="fg-garden" filter="url(#deepShadow)">
+      <g id="leaf-bl" transform="translate(-18, 608)">
+        <path d="M0 112 Q42 18 148 52 Q84 122 0 112 Z" fill="#9DB277"/>
+        <path d="M25 116 Q98 46 196 98 Q112 142 25 116 Z" fill="#7D9658"/>
+      </g>
+      <g id="leaf-tr" transform="translate(1148, -22)">
+        <path d="M132 0 Q30 35 16 122 Q112 106 132 0 Z" fill="#E38A88"/>
+        <path d="M136 20 Q56 70 56 156 Q136 126 136 20 Z" fill="#F2A679"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Craft Tag -->
+  <div id="craft-tag">
+    <img src="assets/logo.png" alt="Logo" />
+    <div>
+      <div class="t1">Stil B • Canlı Kağıt Kesme Kukla (12 fps)</div>
+      <div class="t2">Stop-Motion Diorama • Hareketli Eklem &amp; Lip-Sync</div>
+    </div>
+  </div>
+
+  <!-- Hanging Cardboard Intro Sign -->
+  <div id="intro-sign">
+    <div class="string-l"></div>
+    <div class="string-r"></div>
+    <div class="sign-board">
+      <div class="brad" style="top:14px;left:66px;"></div>
+      <div class="brad" style="top:14px;right:66px;"></div>
+      <div class="sign-kicker">KAĞIT TİYATROSU • REHBERLİK</div>
+      <div class="sign-title">Öfke Anında<br/>3 Altın Adım</div>
+      <div class="sign-desc">Çocuğun duygusunu katman katman anlayıp birlikte sakinleşmenin el yapımı rehberi.</div>
+    </div>
+  </div>
+
+  <!-- Cardboard Pull-Tab Steps -->
+  <div id="tabs-stage">
+    <div class="pull-tab" id="tab1" style="background:#FCE5D0;border:3px solid #E9BE98;">
+      <div class="tab-ear" style="background:#F2A679;"></div>
+      <div class="tab-badge">
+        <svg id="pinwheel" width="54" height="54" viewBox="0 0 54 54">
+          <path d="M27 27 L27 7 A12 12 0 0 1 41 19 Z" fill="#F2A679"/>
+          <path d="M27 27 L47 27 A12 12 0 0 1 35 41 Z" fill="#E38A88"/>
+          <path d="M27 27 L27 47 A12 12 0 0 1 13 35 Z" fill="#BFA0D6"/>
+          <path d="M27 27 L7 27 A12 12 0 0 1 19 13 Z" fill="#9DB277"/>
+          <circle cx="27" cy="27" r="5" fill="#5E1A3B"/>
+        </svg>
+      </div>
+      <div>
+        <div class="tab-num" style="color:#A6522C;">ADIM 01 • NEFES ÇARKI</div>
+        <div class="tab-title">Dur ve Derin Nefes Al</div>
+        <div class="tab-sub">Birlikte yavaşça nefes alıp vererek bedendeki gerginliği azaltın.</div>
+      </div>
+    </div>
+
+    <div class="pull-tab" id="tab2" style="background:#EFE2F6;border:3px solid #D4B9E6;">
+      <div class="tab-ear" style="background:#BFA0D6;"></div>
+      <div class="tab-badge">
+        <svg width="52" height="52" viewBox="0 0 52 52">
+          <path d="M26 42 C26 42 10 31 10 20 C10 14 15 10 20 10 C23 10 25 12 26 15 C27 12 29 10 32 10 C37 10 42 14 42 20 C42 31 26 42 26 42 Z" fill="#E38A88"/>
+          <path d="M26 37 C26 37 15 29 15 21 C15 17 18 14 21 14 C23 14 25 16 26 18 C27 16 29 14 31 14 C34 14 37 17 37 21 C37 29 26 37 26 37 Z" fill="#F4B2B0"/>
+        </svg>
+      </div>
+      <div>
+        <div class="tab-num" style="color:#7A4999;">ADIM 02 • DUYGU KARTI</div>
+        <div class="tab-title">Duyguyu Adlandır</div>
+        <div class="tab-sub">Yargılamadan “Kızgın olduğunu görüyorum” diyerek anlaşıldığını hissettirin.</div>
+      </div>
+    </div>
+
+    <div class="pull-tab" id="tab3" style="background:#E8F1DC;border:3px solid #BDD19F;">
+      <div class="tab-ear" style="background:#9DB277;"></div>
+      <div class="tab-badge">
+        <svg id="paper-flower" width="54" height="54" viewBox="0 0 54 54">
+          <ellipse cx="27" cy="17" rx="8" ry="11" fill="#F2A679"/>
+          <ellipse cx="18" cy="28" rx="9" ry="7" transform="rotate(-25 18 28)" fill="#E38A88"/>
+          <ellipse cx="36" cy="28" rx="9" ry="7" transform="rotate(25 36 28)" fill="#BFA0D6"/>
+          <circle cx="27" cy="26" r="6" fill="#F5C04A"/>
+          <path d="M27 32 L27 47" stroke="#6B8245" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="tab-num" style="color:#4E6B2F;">ADIM 03 • ÇÖZÜM FİLİZİ</div>
+        <div class="tab-title">Birlikte Çözüm Ara</div>
+        <div class="tab-sub">Sakinleşince çocuğun fikrini alarak yeni bir yol seçin.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outro Pop-Up Diorama -->
+  <div id="outro-diorama">
+    <div class="popup-card" id="popup-box">
+      <img src="assets/logo.png" alt="Rehberlik Bahçesi" />
+      <div class="popup-quote">“Küçük bir anlayış,<br/>büyük bir güven büyütür.”</div>
+      <div class="popup-ribbon">Rehberlik Bahçesi • Stil B: Canlı Kağıt Kesme Kukla</div>
+    </div>
+  </div>
+
+  <div id="caption-strip"><div id="caption-inner"></div></div>
+  <div id="shadowbox-frame"></div>
+
+  <svg id="cardstock-grain" width="1280" height="720">
+    <filter id="cardNoise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter>
+    <rect width="1280" height="720" filter="url(#cardNoise)"/>
+  </svg>
+</div>
+
+<script>
+let TL = null;
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function easeOutBack(x) {
+  x = clamp(x, 0, 1);
+  const c1 = 1.9, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+
+window.initScene = function(tl) { TL = tl; };
+
+function getVoiceEnergy(t) {
+  if (!TL || !TL.envelope) return 0;
+  const idx = Math.floor(t * TL.fps);
+  return TL.envelope[clamp(idx, 0, TL.envelope.length - 1)] || 0;
+}
+
+function updateCaptions(t) {
+  const box = document.getElementById('caption-inner');
+  if (!TL) return;
+  let activeSeg = null;
+  for (const s of TL.segments) {
+    if (t >= s.start - 0.15 && t <= s.end + 0.35) { activeSeg = s; break; }
+  }
+  if (!activeSeg) { box.style.opacity = 0; return; }
+  box.style.opacity = 1;
+  const words = activeSeg.words;
+  let curIdx = 0;
+  for (let i = 0; i < words.length; i++) {
+    if (t >= words[i].start) curIdx = i;
+  }
+  const chunkSize = 10;
+  const chunkStart = Math.floor(curIdx / chunkSize) * chunkSize;
+  const slice = words.slice(chunkStart, chunkStart + chunkSize);
+  box.innerHTML = slice.map(w => {
+    if (t >= w.start && t <= w.end + 0.1) return `<span class="w-active">${w.text}</span>`;
+    if (t > w.end + 0.1) return `<span class="w-past">${w.text}</span>`;
+    return `<span>${w.text}</span>`;
+  }).join(' ');
+}
+
+window.renderFrame = function(rawT) {
+  if (!TL) return;
+  // Crisp 12fps stepped stop-motion clock
+  const t = Math.floor(rawT * 12) / 12;
+  const seg1 = TL.segments[1];
+  const seg2 = TL.segments[2];
+  const seg3 = TL.segments[3];
+  const segOutro = TL.segments[4];
+
+  const energy = getVoiceEnergy(rawT);
+
+  // Sliding paper cloud on window rail
+  const cloudX = 64 + ((t * 14) % 150);
+  document.getElementById('paper-cloud-1').setAttribute('transform', `translate(${cloudX.toFixed(1)}, 148)`);
+
+  // LIVE 12FPS PAPER PUPPET ANIMATION
+  const bounceY = Math.round(Math.sin(t * 2.4) * 4);
+  document.getElementById('paper-puppet').setAttribute('transform', `translate(306, ${404 + bounceY})`);
+
+  // Hinged head tilt & stepped nod
+  const headRot = Math.round((Math.sin(t * 1.8) * 3.5 + (energy > 0.2 ? Math.sin(t * 10) * 2.8 : 0)) * 2) / 2;
+  document.getElementById('pp-head').setAttribute('transform', `translate(0, ${-10 - (energy > 0.28 ? 3 : 0)}) rotate(${headRot})`);
+
+  // Stepped stop-motion eye blink
+  const bp = t % 3.0;
+  const eyeClosed = (bp >= 2.75 && bp <= 2.92);
+  const eyeSY = eyeClosed ? 0.12 : 1.0;
+  document.getElementById('pp-eye-l').setAttribute('transform', `translate(-28, -22) scale(1, ${eyeSY})`);
+  document.getElementById('pp-eye-r').setAttribute('transform', `translate(28, -22) scale(1, ${eyeSY})`);
+
+  // Flip-card 3-state paper mouth (stop-motion lip-sync!)
+  document.getElementById('pp-m0').setAttribute('opacity', energy <= 0.16 ? '1' : '0');
+  document.getElementById('pp-m1').setAttribute('opacity', (energy > 0.16 && energy <= 0.42) ? '1' : '0');
+  document.getElementById('pp-m2').setAttribute('opacity', energy > 0.42 ? '1' : '0');
+
+  // Hinged cardboard arm pivoting on brass brad!
+  const armDeg = Math.round(-6 + Math.sin(t * 2.6) * 9 + (energy > 0.2 ? Math.sin(t * 7.5) * 10 : 0));
+  document.getElementById('pp-right-arm').setAttribute('transform', `translate(102, 128) rotate(${armDeg})`);
+
+  // Foreground leaves gentle stop-motion rustle
+  document.getElementById('leaf-bl').setAttribute('transform', `translate(-18, 608) rotate(${(Math.sin(t * 2.5) * 3.5).toFixed(1)})`);
+  document.getElementById('leaf-tr').setAttribute('transform', `translate(1148, -22) rotate(${(Math.cos(t * 2.2) * 3.2).toFixed(1)})`);
+
+  // Hanging cardboard intro sign
+  const introEl = document.getElementById('intro-sign');
+  const signDrop = easeOutBack((t - 0.1) / 0.85);
+  const signLift = clamp((seg1.start - 0.25 - t) / 0.45, 0, 1);
+  const swing = Math.sin(t * 2.6) * (2.6 * Math.exp(-t * 0.22) + 0.6);
+  introEl.style.opacity = signLift;
+  introEl.style.transform = `translateY(${(1 - signDrop) * -320 - (1 - signLift) * 280}px) rotate(${swing.toFixed(2)}deg)`;
+
+  // Pull-tab steps
+  document.getElementById('tabs-stage').style.opacity = clamp((segOutro.start - 0.2 - t) / 0.35, 0, 1);
+  const tabTimes = [seg1.start, seg2.start, seg3.start];
+  ['tab1', 'tab2', 'tab3'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    const p = easeOutBack((t - (tabTimes[i] - 0.15)) / 0.55);
+    const isCurrent = t >= tabTimes[i] - 0.1 && (i === 2 ? t < segOutro.start : t < tabTimes[i + 1] - 0.1);
+    const rot = isCurrent ? Math.sin(t * 4 + i) * 0.9 : (i % 2 === 0 ? -0.6 : 0.6);
+    el.style.opacity = t >= tabTimes[i] - 0.15 ? 1 : 0;
+    el.style.transform = `translateX(${((1 - p) * 620).toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${isCurrent ? 1.03 : 0.96})`;
+  });
+
+  document.getElementById('pinwheel').style.transform = `rotate(${Math.floor(t * 6) * 18}deg)`;
+  document.getElementById('paper-flower').style.transform = `scale(${(0.92 + Math.sin(t * 4) * 0.08).toFixed(2)})`;
+
+  const outroEl = document.getElementById('outro-diorama');
+  const outP = easeOutBack((t - (segOutro.start - 0.15)) / 0.65);
+  outroEl.style.opacity = clamp((t - (segOutro.start - 0.2)) / 0.35, 0, 1);
+  document.getElementById('popup-box').style.transform = `scale(${(0.7 + outP * 0.3).toFixed(3)}) rotate(${(Math.sin(t * 2) * 0.8).toFixed(2)}deg)`;
+
+  updateCaptions(rawT);
+};
+</script>
+</body>
+</html>

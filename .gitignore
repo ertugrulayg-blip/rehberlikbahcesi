@@ -1,0 +1,7 @@
+# Temporary audio & QA artifacts
+demos/audio/*.wav
+demos/audio/seg_*.mp3
+demos/qa_*.jpg
+demos/web_*.mp4
+.agents/
+skills-lock.json
