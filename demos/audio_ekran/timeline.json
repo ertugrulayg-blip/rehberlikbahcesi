@@ -1,0 +1,316 @@
+{
+  "total_duration": 33.64,
+  "fps": 24,
+  "segments": [
+    {
+      "id": "intro",
+      "text": "Merhaba, Rehberlik Bahçesi'ne hoş geldiniz! Ekranı kapatma vakti geldiğinde evde kriz çıkmaması için üç sakin adım işe yarar.",
+      "start": 0.35,
+      "end": 10.214,
+      "duration": 9.864,
+      "words": [
+        {
+          "text": "Merhaba",
+          "start": 0.452,
+          "end": 0.98
+        },
+        {
+          "text": "Rehberlik",
+          "start": 1.044,
+          "end": 1.56
+        },
+        {
+          "text": "Bahçesi'ne",
+          "start": 1.573,
+          "end": 2.14
+        },
+        {
+          "text": "hoş",
+          "start": 2.14,
+          "end": 2.423
+        },
+        {
+          "text": "geldiniz",
+          "start": 2.423,
+          "end": 3.029
+        },
+        {
+          "text": "Ekranı",
+          "start": 4.139,
+          "end": 4.512
+        },
+        {
+          "text": "kapatma",
+          "start": 4.512,
+          "end": 4.976
+        },
+        {
+          "text": "vakti",
+          "start": 4.976,
+          "end": 5.298
+        },
+        {
+          "text": "geldiğinde",
+          "start": 5.298,
+          "end": 5.93
+        },
+        {
+          "text": "evde",
+          "start": 5.93,
+          "end": 6.265
+        },
+        {
+          "text": "kriz",
+          "start": 6.278,
+          "end": 6.574
+        },
+        {
+          "text": "çıkmaması",
+          "start": 6.574,
+          "end": 7.09
+        },
+        {
+          "text": "için",
+          "start": 7.09,
+          "end": 7.386
+        },
+        {
+          "text": "üç",
+          "start": 7.425,
+          "end": 7.579
+        },
+        {
+          "text": "sakin",
+          "start": 7.592,
+          "end": 8.043
+        },
+        {
+          "text": "adım",
+          "start": 8.043,
+          "end": 8.262
+        },
+        {
+          "text": "işe",
+          "start": 8.275,
+          "end": 8.481
+        },
+        {
+          "text": "yarar",
+          "start": 8.481,
+          "end": 8.868
+        }
+      ]
+    },
+    {
+      "id": "step1",
+      "text": "İlk adım: Beş dakika kala önceden haber verin.",
+      "start": 10.634,
+      "end": 14.786,
+      "duration": 4.152,
+      "words": [
+        {
+          "text": "İlk",
+          "start": 10.736,
+          "end": 10.929
+        },
+        {
+          "text": "adım",
+          "start": 10.968,
+          "end": 11.29
+        },
+        {
+          "text": "Beş",
+          "start": 11.56,
+          "end": 11.844
+        },
+        {
+          "text": "dakika",
+          "start": 11.844,
+          "end": 12.295
+        },
+        {
+          "text": "kala",
+          "start": 12.308,
+          "end": 12.553
+        },
+        {
+          "text": "önceden",
+          "start": 12.553,
+          "end": 13.004
+        },
+        {
+          "text": "haber",
+          "start": 13.004,
+          "end": 13.364
+        },
+        {
+          "text": "verin",
+          "start": 13.364,
+          "end": 13.738
+        }
+      ]
+    },
+    {
+      "id": "step2",
+      "text": "İkinci adım: İzlediği şeye ilgi gösterip ekranı birlikte kapatın.",
+      "start": 15.206,
+      "end": 20.222,
+      "duration": 5.016,
+      "words": [
+        {
+          "text": "İkinci",
+          "start": 15.308,
+          "end": 15.72
+        },
+        {
+          "text": "adım",
+          "start": 15.72,
+          "end": 16.068
+        },
+        {
+          "text": "İzlediği",
+          "start": 16.326,
+          "end": 16.802
+        },
+        {
+          "text": "şeye",
+          "start": 16.802,
+          "end": 17.112
+        },
+        {
+          "text": "ilgi",
+          "start": 17.112,
+          "end": 17.369
+        },
+        {
+          "text": "gösterip",
+          "start": 17.369,
+          "end": 17.859
+        },
+        {
+          "text": "ekranı",
+          "start": 17.872,
+          "end": 18.233
+        },
+        {
+          "text": "birlikte",
+          "start": 18.233,
+          "end": 18.619
+        },
+        {
+          "text": "kapatın",
+          "start": 18.619,
+          "end": 19.122
+        }
+      ]
+    },
+    {
+      "id": "step3",
+      "text": "Üçüncü adım: Hemen ardından birlikte küçük bir oyun başlatın.",
+      "start": 20.642,
+      "end": 25.442,
+      "duration": 4.8,
+      "words": [
+        {
+          "text": "Üçüncü",
+          "start": 20.744,
+          "end": 21.169
+        },
+        {
+          "text": "adım",
+          "start": 21.169,
+          "end": 21.504
+        },
+        {
+          "text": "Hemen",
+          "start": 21.762,
+          "end": 22.122
+        },
+        {
+          "text": "ardından",
+          "start": 22.122,
+          "end": 22.677
+        },
+        {
+          "text": "birlikte",
+          "start": 22.677,
+          "end": 23.115
+        },
+        {
+          "text": "küçük",
+          "start": 23.115,
+          "end": 23.424
+        },
+        {
+          "text": "bir",
+          "start": 23.424,
+          "end": 23.54
+        },
+        {
+          "text": "oyun",
+          "start": 23.54,
+          "end": 23.759
+        },
+        {
+          "text": "başlatın",
+          "start": 23.759,
+          "end": 24.365
+        }
+      ]
+    },
+    {
+      "id": "outro",
+      "text": "Sevgiyle konulan net sınırlar, çocuğun kendini güvende hissetmesini sağlar!",
+      "start": 25.862,
+      "end": 31.718,
+      "duration": 5.856,
+      "words": [
+        {
+          "text": "Sevgiyle",
+          "start": 25.964,
+          "end": 26.543
+        },
+        {
+          "text": "konulan",
+          "start": 26.556,
+          "end": 26.994
+        },
+        {
+          "text": "net",
+          "start": 26.994,
+          "end": 27.201
+        },
+        {
+          "text": "sınırlar",
+          "start": 27.201,
+          "end": 27.768
+        },
+        {
+          "text": "çocuğun",
+          "start": 27.948,
+          "end": 28.36
+        },
+        {
+          "text": "kendini",
+          "start": 28.36,
+          "end": 28.799
+        },
+        {
+          "text": "güvende",
+          "start": 28.799,
+          "end": 29.25
+        },
+        {
+          "text": "hissetmesini",
+          "start": 29.25,
+          "end": 29.933
+        },
+        {
+          "text": "sağlar",
+          "start": 29.933,
+          "end": 30.435
+        }
+      ]
+    }
+  ]
+}
