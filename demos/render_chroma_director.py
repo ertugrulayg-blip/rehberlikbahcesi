@@ -93,7 +93,7 @@ def render():
         "empatik": load_clip("empatik"),
     }
 
-    schedule = direct_timeline(total_frames, fps, tl)
+    schedule = ["x"] * total_frames  # kareler bake_character.py ile pişirildi
 
     ffmpeg_cmd = [
         "ffmpeg", "-y",
@@ -133,25 +133,7 @@ def render():
 
         for i in range(total_frames):
             t = i / fps
-            cur = schedule[i]
-            if cur != prev_clip:
-                fade_from = prev_clip
-                fade_left = fade_len
-                if cur in ("el_sallayan", "empatik", "isaret_eden"):
-                    clip_cursor[cur] = 0  # start signature gesture cleanly from frame 0!
-                prev_clip = cur
-
-            cur_uri = "file://" + clips[cur][clip_cursor[cur] % len(clips[cur])]
-            clip_cursor[cur] += 1
-
-            if fade_left > 0 and fade_from:
-                from_uri = "file://" + clips[fade_from][clip_cursor[fade_from] % len(clips[fade_from])]
-                clip_cursor[fade_from] += 1
-                alpha = 1.0 - (fade_left / (fade_len + 1.0))
-                fade_left -= 1
-                args = [t, from_uri, cur_uri, alpha]
-            else:
-                args = [t, cur_uri, None, 0.0]
+            args = [t, "file:///tmp/char_baked/f_%04d.png" % i, None, 0.0]
 
             page.evaluate(
                 """async ([t, bUri, tUri, a]) => {
