@@ -3,7 +3,7 @@
   "display_name": "Bozkurt (yan görünüşlü bozkurt; ön görünüşlü ifade kafaları + ağız setiyle)",
   "units": "sheet_px (sheet.jpg piksel birimi; sprite dosyaları 4x büyük)",
   "sprite_scale": 4,
-  "stage": { "x": 0.5, "y": 0.42, "scale": 2.6 },
+  "stage": { "x": 0.48, "y": 0.46, "scale": 2.15 },
 
   "parts": {
     "root": { "parent": null, "attach": [0, 0], "z": 0, "variants": {} },
@@ -11,68 +11,68 @@
     "body": { "parent": "root", "attach": [0, 0], "z": 5, "image": "parts/body.png", "anchor": [0.5, 0.5] },
 
     "tail": {
-      "parent": "body", "attach": [-52, -6], "z": 2, "variant": "a", "rotation": 40,
-      "anchor": [0.5, 0.05],
+      "parent": "body", "attach": [46, -2], "z": 2, "variant": "a", "rotation": -22, "scale": 0.85,
+      "anchor": [0.45, 0.08],
       "variants": {
-        "a": { "image": "parts/tail_a.png", "anchor": [0.55, 0.05] },
-        "b": { "image": "parts/tail_b.png", "anchor": [0.6, 0.05] },
-        "c": { "image": "parts/tail_c.png", "anchor": [0.6, 0.05] },
-        "wag": { "image": "parts/tail_wag.png", "anchor": [0.1, 0.4] }
+        "a": { "image": "parts/tail_a.png", "anchor": [0.45, 0.08] },
+        "b": { "image": "parts/tail_b.png", "anchor": [0.48, 0.08] },
+        "c": { "image": "parts/tail_c.png", "anchor": [0.5, 0.08] },
+        "wag": { "image": "parts/tail_wag.png", "anchor": [0.15, 0.45] }
       }
     },
 
     "leg_hind_far": {
-      "parent": "body", "attach": [-34, 16], "z": 3, "variant": "straight", "anchor": [0.5, 0.07],
+      "parent": "body", "attach": [26, 2], "z": 3, "variant": "straight", "scale": 0.75, "anchor": [0.5, 0.08],
       "variants": {
-        "straight": { "image": "parts/leg_hind_b.png", "anchor": [0.5, 0.07] },
-        "straight_b": { "image": "parts/leg_hind_a.png", "anchor": [0.5, 0.07] },
-        "bent": { "image": "parts/leg_hind_bent.png", "anchor": [0.62, 0.08] }
+        "straight": { "image": "parts/leg_hind_b.png", "anchor": [0.5, 0.08] },
+        "straight_b": { "image": "parts/leg_hind_a.png", "anchor": [0.5, 0.08] },
+        "bent": { "image": "parts/leg_hind_bent.png", "anchor": [0.68, 0.1] }
       }
     },
     "leg_hind_near": {
-      "parent": "body", "attach": [-28, 18], "z": 8, "variant": "straight_b", "anchor": [0.5, 0.07],
+      "parent": "body", "attach": [36, 4], "z": 8, "variant": "straight_b", "scale": 0.77, "anchor": [0.5, 0.08],
       "variants": {
-        "straight": { "image": "parts/leg_hind_b.png", "anchor": [0.5, 0.07] },
-        "straight_b": { "image": "parts/leg_hind_a.png", "anchor": [0.5, 0.07] },
-        "bent": { "image": "parts/leg_hind_bent.png", "anchor": [0.62, 0.08] }
+        "straight": { "image": "parts/leg_hind_b.png", "anchor": [0.5, 0.08] },
+        "straight_b": { "image": "parts/leg_hind_a.png", "anchor": [0.5, 0.08] },
+        "bent": { "image": "parts/leg_hind_bent.png", "anchor": [0.68, 0.1] }
       }
     },
     "leg_front_far": {
-      "parent": "body", "attach": [36, 20], "z": 3, "variant": "straight_b", "anchor": [0.45, 0.06],
+      "parent": "body", "attach": [-35, 10], "z": 3, "variant": "straight_b", "scale": 0.82, "anchor": [0.45, 0.08],
       "variants": {
-        "straight": { "image": "parts/leg_front_a.png", "anchor": [0.45, 0.06] },
-        "straight_b": { "image": "parts/leg_front_b.png", "anchor": [0.45, 0.06] },
-        "bent": { "image": "parts/leg_front_c_bent.png", "anchor": [0.4, 0.07] },
-        "straight_c": { "image": "parts/leg_front_d.png", "anchor": [0.45, 0.06] },
-        "bent_b": { "image": "parts/leg_front_e_bent.png", "anchor": [0.4, 0.07] }
+        "straight": { "image": "parts/leg_front_a.png", "anchor": [0.45, 0.08] },
+        "straight_b": { "image": "parts/leg_front_b.png", "anchor": [0.45, 0.08] },
+        "bent": { "image": "parts/leg_front_c_bent.png", "anchor": [0.42, 0.08] },
+        "straight_c": { "image": "parts/leg_front_d.png", "anchor": [0.45, 0.08] },
+        "bent_b": { "image": "parts/leg_front_e_bent.png", "anchor": [0.42, 0.08] }
       }
     },
     "leg_front_near": {
-      "parent": "body", "attach": [42, 20], "z": 8, "variant": "straight", "anchor": [0.45, 0.06],
+      "parent": "body", "attach": [-23, 13], "z": 8, "variant": "straight", "scale": 0.84, "anchor": [0.45, 0.08],
       "variants": {
-        "straight": { "image": "parts/leg_front_a.png", "anchor": [0.45, 0.06] },
-        "straight_b": { "image": "parts/leg_front_b.png", "anchor": [0.45, 0.06] },
-        "bent": { "image": "parts/leg_front_c_bent.png", "anchor": [0.4, 0.07] },
-        "straight_c": { "image": "parts/leg_front_d.png", "anchor": [0.45, 0.06] },
-        "bent_b": { "image": "parts/leg_front_e_bent.png", "anchor": [0.4, 0.07] }
+        "straight": { "image": "parts/leg_front_a.png", "anchor": [0.45, 0.08] },
+        "straight_b": { "image": "parts/leg_front_b.png", "anchor": [0.45, 0.08] },
+        "bent": { "image": "parts/leg_front_c_bent.png", "anchor": [0.42, 0.08] },
+        "straight_c": { "image": "parts/leg_front_d.png", "anchor": [0.45, 0.08] },
+        "bent_b": { "image": "parts/leg_front_e_bent.png", "anchor": [0.42, 0.08] }
       }
     },
 
     "head": {
-      "parent": "body", "attach": [46, -14], "z": 10, "variant": "side", "anchor": [0.3, 0.88],
+      "parent": "body", "attach": [-44, -6], "z": 10, "variant": "side", "scale": 1.06, "anchor": [0.45, 0.82],
       "skin_target": [0.42, 0.62, 0.58, 0.7],
       "variants": {
-        "side": { "image": "parts/head.png", "anchor": [0.3, 0.88] },
-        "front_calm": { "image": "parts/head_calm.png", "anchor": [0.5, 0.9] },
-        "front_alert": { "image": "parts/head_alert.png", "anchor": [0.5, 0.9] },
-        "front_angry": { "image": "parts/head_angry.png", "anchor": [0.5, 0.9] },
-        "howl": { "image": "parts/head_howl.png", "anchor": [0.4, 0.9] },
-        "lick": { "image": "parts/head_lick.png", "anchor": [0.4, 0.9] }
+        "side": { "image": "parts/head.png", "anchor": [0.42, 0.82] },
+        "front_calm": { "image": "parts/head_calm.png", "anchor": [0.5, 0.82] },
+        "front_alert": { "image": "parts/head_alert.png", "anchor": [0.5, 0.82] },
+        "front_angry": { "image": "parts/head_angry.png", "anchor": [0.5, 0.82] },
+        "howl": { "image": "parts/head_howl.png", "anchor": [0.55, 0.85] },
+        "lick": { "image": "parts/head_lick.png", "anchor": [0.55, 0.85] }
       }
     },
 
     "mouth": {
-      "parent": "head", "attach": [0, -20], "z": 12, "scale": 0.95, "variant": "closed", "visible": false,
+      "parent": "head", "attach": [0, -12], "z": 12, "scale": 0.9, "variant": "closed", "visible": false,
       "anchor": [0.5, 0.5],
       "match_skin_of": "head",
       "overlay": { "crop": [0.12, 0.05, 0.88, 0.95], "feather": 3, "skin_sample": [0.1, 0.4, 0.22, 0.7] },
@@ -90,7 +90,7 @@
 
   "poses": {
     "idle": {
-      "head": { "variant": "side" },
+      "head": { "variant": "side", "flip": true },
       "mouth": { "visible": false }
     }
   },
@@ -111,11 +111,11 @@
   },
 
   "expressions": {
-    "side": { "head": { "variant": "side" }, "mouth": { "visible": false } },
-    "calm": { "head": { "variant": "front_calm" }, "mouth": { "visible": true } },
-    "alert": { "head": { "variant": "front_alert" }, "mouth": { "visible": true } },
-    "angry": { "head": { "variant": "front_angry" }, "mouth": { "visible": true } },
-    "howl": { "head": { "variant": "howl" }, "mouth": { "visible": false } },
-    "lick": { "head": { "variant": "lick" }, "mouth": { "visible": false } }
+    "side": { "head": { "variant": "side", "flip": true }, "mouth": { "visible": false } },
+    "calm": { "head": { "variant": "front_calm", "flip": false }, "mouth": { "visible": true } },
+    "alert": { "head": { "variant": "front_alert", "flip": false }, "mouth": { "visible": true } },
+    "angry": { "head": { "variant": "front_angry", "flip": false }, "mouth": { "visible": true } },
+    "howl": { "head": { "variant": "howl", "flip": false }, "mouth": { "visible": false } },
+    "lick": { "head": { "variant": "lick", "flip": false }, "mouth": { "visible": false } }
   }
 }
