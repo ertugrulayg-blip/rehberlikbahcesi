@@ -3,14 +3,14 @@
   "display_name": "Bozkır Çocuğu (kürk börklü, kahverengi kaftanlı çocuk)",
   "units": "sheet_px (sheet.jpg piksel birimi; sprite dosyaları 4x büyük)",
   "sprite_scale": 4,
-  "stage": { "x": 0.5, "y": 0.6, "scale": 2.3 },
+  "stage": { "x": 0.5, "y": 0.53, "scale": 1.85 },
 
   "parts": {
     "root": { "parent": null, "attach": [0, 0], "z": 0, "variants": {}, "image": null },
 
     "leg_l": {
-      "parent": "root", "attach": [-10, 2], "z": 1, "flip": true, "variant": "straight",
-      "anchor": [0.5, 0.04],
+      "parent": "root", "attach": [-13, -4], "z": 1, "flip": true, "scale": 0.88, "variant": "straight",
+      "anchor": [0.5, 0.05],
       "variants": {
         "straight": "parts/leg_straight.png",
         "bent_a": { "image": "parts/leg_bent_a.png", "anchor": [0.45, 0.05] },
@@ -18,8 +18,8 @@
       }
     },
     "leg_r": {
-      "parent": "root", "attach": [10, 2], "z": 2, "variant": "straight",
-      "anchor": [0.5, 0.04],
+      "parent": "root", "attach": [13, -4], "z": 2, "scale": 0.88, "variant": "straight",
+      "anchor": [0.5, 0.05],
       "variants": {
         "straight": "parts/leg_straight.png",
         "bent_a": { "image": "parts/leg_bent_a.png", "anchor": [0.45, 0.05] },
@@ -32,32 +32,32 @@
     },
 
     "arm_l": {
-      "parent": "torso", "attach": [-24, -66], "z": 8, "variant": "bent_b",
-      "anchor": [0.5, 0.06],
+      "parent": "torso", "attach": [-23, -68], "z": 6, "variant": "bent_b",
+      "anchor": [0.28, 0.1],
       "variants": {
-        "bent_a": { "image": "parts/arm_bent_a.png", "anchor": [0.62, 0.05] },
-        "bent_b": { "image": "parts/arm_bent_b.png", "anchor": [0.6, 0.04] },
-        "raised": { "image": "parts/arm_raised.png", "anchor": [0.08, 0.55] },
-        "fist": { "image": "parts/forearm_fist.png", "anchor": [0.95, 0.5] },
-        "fwd_open": { "image": "parts/arm_fwd_open.png", "anchor": [0.04, 0.42] },
-        "long_open": { "image": "parts/arm_long_open.png", "anchor": [0.04, 0.42] }
+        "bent_a": { "image": "parts/arm_bent_a.png", "anchor": [0.46, 0.1] },
+        "bent_b": { "image": "parts/arm_bent_b.png", "anchor": [0.26, 0.1] },
+        "raised": { "image": "parts/arm_raised.png", "anchor": [0.12, 0.24] },
+        "fist": { "image": "parts/forearm_fist.png", "anchor": [0.9, 0.5] },
+        "fwd_open": { "image": "parts/arm_fwd_open.png", "anchor": [0.08, 0.38] },
+        "long_open": { "image": "parts/arm_long_open.png", "anchor": [0.08, 0.38] }
       }
     },
     "arm_r": {
-      "parent": "torso", "attach": [24, -66], "z": 8, "flip": true, "variant": "bent_a",
-      "anchor": [0.5, 0.06],
+      "parent": "torso", "attach": [23, -68], "z": 6, "flip": true, "variant": "bent_a",
+      "anchor": [0.46, 0.1],
       "variants": {
-        "bent_a": { "image": "parts/arm_bent_a.png", "anchor": [0.62, 0.05] },
-        "bent_b": { "image": "parts/arm_bent_b.png", "anchor": [0.6, 0.04] },
-        "raised": { "image": "parts/arm_raised.png", "anchor": [0.08, 0.55] },
-        "fist": { "image": "parts/forearm_fist.png", "anchor": [0.95, 0.5] },
-        "fwd_open": { "image": "parts/arm_fwd_open.png", "anchor": [0.04, 0.42] },
-        "long_open": { "image": "parts/arm_long_open.png", "anchor": [0.04, 0.42] }
+        "bent_a": { "image": "parts/arm_bent_a.png", "anchor": [0.46, 0.1] },
+        "bent_b": { "image": "parts/arm_bent_b.png", "anchor": [0.26, 0.1] },
+        "raised": { "image": "parts/arm_raised.png", "anchor": [0.12, 0.24] },
+        "fist": { "image": "parts/forearm_fist.png", "anchor": [0.9, 0.5] },
+        "fwd_open": { "image": "parts/arm_fwd_open.png", "anchor": [0.08, 0.38] },
+        "long_open": { "image": "parts/arm_long_open.png", "anchor": [0.08, 0.38] }
       }
     },
 
     "head": {
-      "parent": "torso", "attach": [0, -68], "z": 10, "scale": 0.64, "variant": "neutral",
+      "parent": "torso", "attach": [0, -68], "z": 10, "scale": 0.66, "variant": "neutral",
       "anchor": [0.5, 0.9],
       "skin_target": [0.34, 0.56, 0.44, 0.64],
       "variants": {
@@ -70,10 +70,10 @@
     },
 
     "mouth": {
-      "parent": "head", "attach": [0, -29], "z": 12, "scale": 0.78, "variant": "closed",
+      "parent": "head", "attach": [3, -29], "z": 12, "scale": 0.82, "variant": "closed",
       "anchor": [0.5, 0.45],
       "match_skin_of": "head",
-      "overlay": { "crop": [0.22, 0.2, 0.78, 0.7], "feather": 3, "skin_sample": [0.3, 0.02, 0.7, 0.14] },
+      "overlay": { "crop": [0.25, 0.24, 0.75, 0.68], "feather": 5, "skin_sample": [0.3, 0.02, 0.7, 0.14] },
       "variants": {
         "closed": "parts/mouth_closed.png",
         "oh_small": "parts/mouth_oh_small.png",
@@ -90,7 +90,7 @@
     },
 
     "eyes": {
-      "parent": "head", "attach": [0, -52], "z": 11, "scale": 0.7, "variant": "open",
+      "parent": "head", "attach": [2, -52], "z": 11, "scale": 0.72, "variant": "open",
       "anchor": [0.5, 0.55],
       "visible": true,
       "match_skin_of": "head",
