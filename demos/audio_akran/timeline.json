@@ -1,0 +1,1776 @@
+{
+  "total_duration": 211.33,
+  "voice": "Eda Atlas",
+  "segments": [
+    {
+      "id": "intro_slogan",
+      "chapter": "Giriş",
+      "text": "Birbirimize nasıl davrandığımız, birlikte nasıl büyüdüğümüzü belirler.",
+      "start": 0.85,
+      "end": 5.709,
+      "duration": 4.859,
+      "words": [
+        {
+          "text": "Birbirimize",
+          "start": 0.85,
+          "end": 1.535
+        },
+        {
+          "text": "nasıl",
+          "start": 1.605,
+          "end": 1.907
+        },
+        {
+          "text": "davrandığımız,",
+          "start": 1.953,
+          "end": 3.033
+        },
+        {
+          "text": "birlikte",
+          "start": 3.276,
+          "end": 3.729
+        },
+        {
+          "text": "nasıl",
+          "start": 3.787,
+          "end": 4.101
+        },
+        {
+          "text": "büyüdüğümüzü",
+          "start": 4.159,
+          "end": 4.774
+        },
+        {
+          "text": "belirler.",
+          "start": 4.809,
+          "end": 5.68
+        }
+      ]
+    },
+    {
+      "id": "giris",
+      "chapter": "Giriş",
+      "text": "Çocuklarımızın okulda başarılı olmasını, kendilerine güvenmelerini ve mutlu arkadaşlıklar kurmalarını isteriz. Peki, onlara iyi bir arkadaş olmayı ne kadar öğretiyoruz? Çünkü çocuk olmak yalnızca öğrenmek, oyun oynamak ve büyümek değildir. Aynı zamanda başkalarını anlamayı, farklılıklara saygı duymayı ve birlikte yaşamayı öğrenmektir.",
+      "start": 6.609,
+      "end": 30.38,
+      "duration": 23.771,
+      "words": [
+        {
+          "text": "Çocuklarımızın",
+          "start": 6.609,
+          "end": 7.468
+        },
+        {
+          "text": "okulda",
+          "start": 7.561,
+          "end": 7.956
+        },
+        {
+          "text": "başarılı",
+          "start": 8.002,
+          "end": 8.443
+        },
+        {
+          "text": "olmasını,",
+          "start": 8.513,
+          "end": 9.256
+        },
+        {
+          "text": "kendilerine",
+          "start": 9.465,
+          "end": 10.104
+        },
+        {
+          "text": "güvenmelerini",
+          "start": 10.162,
+          "end": 11.044
+        },
+        {
+          "text": "ve",
+          "start": 11.218,
+          "end": 11.346
+        },
+        {
+          "text": "mutlu",
+          "start": 11.404,
+          "end": 11.683
+        },
+        {
+          "text": "arkadaşlıklar",
+          "start": 11.717,
+          "end": 12.507
+        },
+        {
+          "text": "kurmalarını",
+          "start": 12.577,
+          "end": 13.145
+        },
+        {
+          "text": "isteriz.",
+          "start": 13.203,
+          "end": 14.028
+        },
+        {
+          "text": "Peki,",
+          "start": 14.353,
+          "end": 14.875
+        },
+        {
+          "text": "onlara",
+          "start": 14.991,
+          "end": 15.409
+        },
+        {
+          "text": "iyi",
+          "start": 15.502,
+          "end": 15.618
+        },
+        {
+          "text": "bir",
+          "start": 15.688,
+          "end": 15.839
+        },
+        {
+          "text": "arkadaş",
+          "start": 15.897,
+          "end": 16.338
+        },
+        {
+          "text": "olmayı",
+          "start": 16.431,
+          "end": 16.733
+        },
+        {
+          "text": "ne",
+          "start": 16.756,
+          "end": 16.837
+        },
+        {
+          "text": "kadar",
+          "start": 16.895,
+          "end": 17.174
+        },
+        {
+          "text": "öğretiyoruz?",
+          "start": 17.244,
+          "end": 18.068
+        },
+        {
+          "text": "Çünkü",
+          "start": 18.277,
+          "end": 18.579
+        },
+        {
+          "text": "çocuk",
+          "start": 18.637,
+          "end": 18.939
+        },
+        {
+          "text": "olmak",
+          "start": 19.02,
+          "end": 19.334
+        },
+        {
+          "text": "yalnızca",
+          "start": 19.45,
+          "end": 20.019
+        },
+        {
+          "text": "öğrenmek,",
+          "start": 20.135,
+          "end": 20.924
+        },
+        {
+          "text": "oyun",
+          "start": 21.168,
+          "end": 21.423
+        },
+        {
+          "text": "oynamak",
+          "start": 21.493,
+          "end": 22.004
+        },
+        {
+          "text": "ve",
+          "start": 22.073,
+          "end": 22.166
+        },
+        {
+          "text": "büyümek",
+          "start": 22.224,
+          "end": 22.642
+        },
+        {
+          "text": "değildir.",
+          "start": 22.758,
+          "end": 23.49
+        },
+        {
+          "text": "Aynı",
+          "start": 23.768,
+          "end": 24.058
+        },
+        {
+          "text": "zamanda",
+          "start": 24.105,
+          "end": 24.558
+        },
+        {
+          "text": "başkalarını",
+          "start": 24.616,
+          "end": 25.196
+        },
+        {
+          "text": "anlamayı,",
+          "start": 25.243,
+          "end": 25.986
+        },
+        {
+          "text": "farklılıklara",
+          "start": 26.195,
+          "end": 26.961
+        },
+        {
+          "text": "saygı",
+          "start": 27.019,
+          "end": 27.367
+        },
+        {
+          "text": "duymayı",
+          "start": 27.414,
+          "end": 27.936
+        },
+        {
+          "text": "ve",
+          "start": 28.11,
+          "end": 28.226
+        },
+        {
+          "text": "birlikte",
+          "start": 28.284,
+          "end": 28.714
+        },
+        {
+          "text": "yaşamayı",
+          "start": 28.749,
+          "end": 29.225
+        },
+        {
+          "text": "öğrenmektir.",
+          "start": 29.283,
+          "end": 30.339
+        }
+      ]
+    },
+    {
+      "id": "nedir_1",
+      "chapter": "Akran Nezaketi Nedir?",
+      "text": "Akran nezaketi; çocukların arkadaşlarına karşı saygılı, anlayışlı, düşünceli ve destekleyici davranışlar sergilemesidir. Bir arkadaşını oyununa davet etmek, konuşurken sözünü kesmemek, düştüğünde yardım etmek, başarısını kıskanmak yerine onunla birlikte sevinmek… Bunların her biri akran nezaketinin bir parçasıdır.",
+      "start": 31.48,
+      "end": 54.781,
+      "duration": 23.301,
+      "words": [
+        {
+          "text": "Akran",
+          "start": 31.48,
+          "end": 31.933
+        },
+        {
+          "text": "nezaketi;",
+          "start": 32.002,
+          "end": 32.908
+        },
+        {
+          "text": "çocukların",
+          "start": 33.082,
+          "end": 33.639
+        },
+        {
+          "text": "arkadaşlarına",
+          "start": 33.709,
+          "end": 34.441
+        },
+        {
+          "text": "karşı",
+          "start": 34.499,
+          "end": 34.847
+        },
+        {
+          "text": "saygılı,",
+          "start": 34.893,
+          "end": 35.59
+        },
+        {
+          "text": "anlayışlı,",
+          "start": 35.764,
+          "end": 36.646
+        },
+        {
+          "text": "düşünceli",
+          "start": 36.797,
+          "end": 37.355
+        },
+        {
+          "text": "ve",
+          "start": 37.389,
+          "end": 37.471
+        },
+        {
+          "text": "destekleyici",
+          "start": 37.517,
+          "end": 38.167
+        },
+        {
+          "text": "davranışlar",
+          "start": 38.214,
+          "end": 38.852
+        },
+        {
+          "text": "sergilemesidir.",
+          "start": 38.922,
+          "end": 39.979
+        },
+        {
+          "text": "Bir",
+          "start": 40.42,
+          "end": 40.617
+        },
+        {
+          "text": "arkadaşını",
+          "start": 40.687,
+          "end": 41.279
+        },
+        {
+          "text": "oyununa",
+          "start": 41.348,
+          "end": 41.79
+        },
+        {
+          "text": "davet",
+          "start": 41.848,
+          "end": 42.208
+        },
+        {
+          "text": "etmek,",
+          "start": 42.289,
+          "end": 42.823
+        },
+        {
+          "text": "konuşurken",
+          "start": 43.032,
+          "end": 43.729
+        },
+        {
+          "text": "sözünü",
+          "start": 43.798,
+          "end": 44.17
+        },
+        {
+          "text": "kesmemek,",
+          "start": 44.216,
+          "end": 44.982
+        },
+        {
+          "text": "düştüğünde",
+          "start": 45.157,
+          "end": 45.76
+        },
+        {
+          "text": "yardım",
+          "start": 45.83,
+          "end": 46.167
+        },
+        {
+          "text": "etmek,",
+          "start": 46.236,
+          "end": 46.689
+        },
+        {
+          "text": "başarısını",
+          "start": 46.933,
+          "end": 47.525
+        },
+        {
+          "text": "kıskanmak",
+          "start": 47.571,
+          "end": 48.233
+        },
+        {
+          "text": "yerine",
+          "start": 48.303,
+          "end": 48.721
+        },
+        {
+          "text": "onunla",
+          "start": 48.964,
+          "end": 49.348
+        },
+        {
+          "text": "birlikte",
+          "start": 49.406,
+          "end": 49.824
+        },
+        {
+          "text": "sevinmek…",
+          "start": 49.893,
+          "end": 50.706
+        },
+        {
+          "text": "Bunların",
+          "start": 51.031,
+          "end": 51.484
+        },
+        {
+          "text": "her",
+          "start": 51.565,
+          "end": 51.728
+        },
+        {
+          "text": "biri",
+          "start": 51.809,
+          "end": 52.134
+        },
+        {
+          "text": "akran",
+          "start": 52.308,
+          "end": 52.738
+        },
+        {
+          "text": "nezaketinin",
+          "start": 52.773,
+          "end": 53.492
+        },
+        {
+          "text": "bir",
+          "start": 53.55,
+          "end": 53.667
+        },
+        {
+          "text": "parçasıdır.",
+          "start": 53.701,
+          "end": 54.746
+        }
+      ]
+    },
+    {
+      "id": "nedir_2",
+      "chapter": "Akran Nezaketi Nedir?",
+      "text": "Akran nezaketi yalnızca kaba davranmamak değildir. Aynı zamanda karşımızdaki çocuğun duygularını ve ihtiyaçlarını fark edebilmek, kendimizi onun yerine koyabilmektir.",
+      "start": 55.631,
+      "end": 66.394,
+      "duration": 10.762,
+      "words": [
+        {
+          "text": "Akran",
+          "start": 55.631,
+          "end": 56.037
+        },
+        {
+          "text": "nezaketi",
+          "start": 56.084,
+          "end": 56.653
+        },
+        {
+          "text": "yalnızca",
+          "start": 56.711,
+          "end": 57.094
+        },
+        {
+          "text": "kaba",
+          "start": 57.164,
+          "end": 57.396
+        },
+        {
+          "text": "davranmamak",
+          "start": 57.442,
+          "end": 58.127
+        },
+        {
+          "text": "değildir.",
+          "start": 58.22,
+          "end": 58.859
+        },
+        {
+          "text": "Aynı",
+          "start": 59.242,
+          "end": 59.532
+        },
+        {
+          "text": "zamanda",
+          "start": 59.578,
+          "end": 59.973
+        },
+        {
+          "text": "karşımızdaki",
+          "start": 60.031,
+          "end": 60.763
+        },
+        {
+          "text": "çocuğun",
+          "start": 60.809,
+          "end": 61.192
+        },
+        {
+          "text": "duygularını",
+          "start": 61.239,
+          "end": 61.784
+        },
+        {
+          "text": "ve",
+          "start": 61.819,
+          "end": 61.912
+        },
+        {
+          "text": "ihtiyaçlarını",
+          "start": 61.97,
+          "end": 62.713
+        },
+        {
+          "text": "fark",
+          "start": 62.76,
+          "end": 63.003
+        },
+        {
+          "text": "edebilmek,",
+          "start": 63.061,
+          "end": 63.746
+        },
+        {
+          "text": "kendimizi",
+          "start": 63.921,
+          "end": 64.431
+        },
+        {
+          "text": "onun",
+          "start": 64.478,
+          "end": 64.733
+        },
+        {
+          "text": "yerine",
+          "start": 64.791,
+          "end": 65.093
+        },
+        {
+          "text": "koyabilmektir.",
+          "start": 65.151,
+          "end": 66.359
+        }
+      ]
+    },
+    {
+      "id": "gelisim_1",
+      "chapter": "Nezaket Nasıl Gelişir?",
+      "text": "Çocuklar nezaketi yalnızca kendilerine söylenen kurallarla öğrenmezler. En çok gözlemleyerek, deneyimleyerek ve yetişkinleri model alarak öğrenirler. Evde birbirimize nasıl konuştuğumuz, bir anlaşmazlığı nasıl çözdüğümüz, hata yapan birine nasıl yaklaştığımız çocuklarımız için önemli örneklerdir.",
+      "start": 67.544,
+      "end": 88.024,
+      "duration": 20.48,
+      "words": [
+        {
+          "text": "Çocuklar",
+          "start": 67.544,
+          "end": 68.066
+        },
+        {
+          "text": "nezaketi",
+          "start": 68.124,
+          "end": 68.717
+        },
+        {
+          "text": "yalnızca",
+          "start": 68.775,
+          "end": 69.204
+        },
+        {
+          "text": "kendilerine",
+          "start": 69.274,
+          "end": 69.878
+        },
+        {
+          "text": "söylenen",
+          "start": 69.924,
+          "end": 70.377
+        },
+        {
+          "text": "kurallarla",
+          "start": 70.446,
+          "end": 71.05
+        },
+        {
+          "text": "öğrenmezler.",
+          "start": 71.131,
+          "end": 72.13
+        },
+        {
+          "text": "En",
+          "start": 72.571,
+          "end": 72.757
+        },
+        {
+          "text": "çok",
+          "start": 72.815,
+          "end": 72.989
+        },
+        {
+          "text": "gözlemleyerek,",
+          "start": 73.024,
+          "end": 74.069
+        },
+        {
+          "text": "deneyimleyerek",
+          "start": 74.243,
+          "end": 75.067
+        },
+        {
+          "text": "ve",
+          "start": 75.241,
+          "end": 75.392
+        },
+        {
+          "text": "yetişkinleri",
+          "start": 75.427,
+          "end": 76.054
+        },
+        {
+          "text": "model",
+          "start": 76.089,
+          "end": 76.379
+        },
+        {
+          "text": "alarak",
+          "start": 76.437,
+          "end": 76.762
+        },
+        {
+          "text": "öğrenirler.",
+          "start": 76.878,
+          "end": 77.656
+        },
+        {
+          "text": "Evde",
+          "start": 78.097,
+          "end": 78.376
+        },
+        {
+          "text": "birbirimize",
+          "start": 78.434,
+          "end": 78.98
+        },
+        {
+          "text": "nasıl",
+          "start": 79.026,
+          "end": 79.305
+        },
+        {
+          "text": "konuştuğumuz,",
+          "start": 79.351,
+          "end": 80.315
+        },
+        {
+          "text": "bir",
+          "start": 80.489,
+          "end": 80.663
+        },
+        {
+          "text": "anlaşmazlığı",
+          "start": 80.721,
+          "end": 81.488
+        },
+        {
+          "text": "nasıl",
+          "start": 81.534,
+          "end": 81.836
+        },
+        {
+          "text": "çözdüğümüz,",
+          "start": 81.882,
+          "end": 82.741
+        },
+        {
+          "text": "hata",
+          "start": 82.95,
+          "end": 83.287
+        },
+        {
+          "text": "yapan",
+          "start": 83.403,
+          "end": 83.693
+        },
+        {
+          "text": "birine",
+          "start": 83.752,
+          "end": 84.053
+        },
+        {
+          "text": "nasıl",
+          "start": 84.111,
+          "end": 84.413
+        },
+        {
+          "text": "yaklaştığımız",
+          "start": 84.471,
+          "end": 85.156
+        },
+        {
+          "text": "çocuklarımız",
+          "start": 85.203,
+          "end": 85.853
+        },
+        {
+          "text": "için",
+          "start": 85.911,
+          "end": 86.213
+        },
+        {
+          "text": "önemli",
+          "start": 86.329,
+          "end": 86.759
+        },
+        {
+          "text": "örneklerdir.",
+          "start": 86.805,
+          "end": 87.978
+        }
+      ]
+    },
+    {
+      "id": "gelisim_2",
+      "chapter": "Nezaket Nasıl Gelişir?",
+      "text": "Çocuğumuzun arkadaşına teşekkür etmesini bekliyorsak önce bizim teşekkür etmeyi alışkanlık hâline getirmemiz gerekir. Bir sorun yaşadığında bağırmak yerine konuşmayı, öfkelenmek yerine duygularını ifade etmeyi öğrenmesi için ona rehberlik etmeliyiz.",
+      "start": 88.874,
+      "end": 106.846,
+      "duration": 17.972,
+      "words": [
+        {
+          "text": "Çocuğumuzun",
+          "start": 88.874,
+          "end": 89.513
+        },
+        {
+          "text": "arkadaşına",
+          "start": 89.582,
+          "end": 90.139
+        },
+        {
+          "text": "teşekkür",
+          "start": 90.186,
+          "end": 90.674
+        },
+        {
+          "text": "etmesini",
+          "start": 90.708,
+          "end": 91.15
+        },
+        {
+          "text": "bekliyorsak",
+          "start": 91.196,
+          "end": 92.032
+        },
+        {
+          "text": "önce",
+          "start": 92.415,
+          "end": 92.74
+        },
+        {
+          "text": "bizim",
+          "start": 92.81,
+          "end": 93.088
+        },
+        {
+          "text": "teşekkür",
+          "start": 93.158,
+          "end": 93.669
+        },
+        {
+          "text": "etmeyi",
+          "start": 93.715,
+          "end": 94.145
+        },
+        {
+          "text": "alışkanlık",
+          "start": 94.389,
+          "end": 95.085
+        },
+        {
+          "text": "hâline",
+          "start": 95.167,
+          "end": 95.492
+        },
+        {
+          "text": "getirmemiz",
+          "start": 95.55,
+          "end": 96.153
+        },
+        {
+          "text": "gerekir.",
+          "start": 96.223,
+          "end": 96.896
+        },
+        {
+          "text": "Bir",
+          "start": 97.338,
+          "end": 97.535
+        },
+        {
+          "text": "sorun",
+          "start": 97.558,
+          "end": 97.883
+        },
+        {
+          "text": "yaşadığında",
+          "start": 97.941,
+          "end": 98.568
+        },
+        {
+          "text": "bağırmak",
+          "start": 98.626,
+          "end": 99.16
+        },
+        {
+          "text": "yerine",
+          "start": 99.253,
+          "end": 99.671
+        },
+        {
+          "text": "konuşmayı,",
+          "start": 99.787,
+          "end": 100.705
+        },
+        {
+          "text": "öfkelenmek",
+          "start": 100.879,
+          "end": 101.633
+        },
+        {
+          "text": "yerine",
+          "start": 101.715,
+          "end": 102.028
+        },
+        {
+          "text": "duygularını",
+          "start": 102.272,
+          "end": 102.91
+        },
+        {
+          "text": "ifade",
+          "start": 102.969,
+          "end": 103.386
+        },
+        {
+          "text": "etmeyi",
+          "start": 103.421,
+          "end": 103.723
+        },
+        {
+          "text": "öğrenmesi",
+          "start": 103.816,
+          "end": 104.489
+        },
+        {
+          "text": "için",
+          "start": 104.524,
+          "end": 104.838
+        },
+        {
+          "text": "ona",
+          "start": 105.047,
+          "end": 105.256
+        },
+        {
+          "text": "rehberlik",
+          "start": 105.314,
+          "end": 105.894
+        },
+        {
+          "text": "etmeliyiz.",
+          "start": 105.975,
+          "end": 106.8
+        }
+      ]
+    },
+    {
+      "id": "veliler_1",
+      "chapter": "Veliler Neler Yapabilir?",
+      "text": "Peki, biz anne babalar neler yapabiliriz? Öncelikle çocuklarımızla arkadaşlık ilişkileri hakkında konuşalım. Gününün nasıl geçtiğini sorarken yalnızca ne yaptığını değil, arkadaşlarıyla nasıl hissettiğini de merak edelim. Bugün bir arkadaşına yardım ettin mi? Bir arkadaşın seni üzdüğünde ne yaptın? Sınıfında oyuna katılmakta zorlanan biri var mı? gibi sorularla empati becerisini destekleyebiliriz.",
+      "start": 107.996,
+      "end": 135.66,
+      "duration": 27.664,
+      "words": [
+        {
+          "text": "Peki,",
+          "start": 107.996,
+          "end": 108.669
+        },
+        {
+          "text": "biz",
+          "start": 108.785,
+          "end": 108.983
+        },
+        {
+          "text": "anne",
+          "start": 109.053,
+          "end": 109.296
+        },
+        {
+          "text": "babalar",
+          "start": 109.343,
+          "end": 109.737
+        },
+        {
+          "text": "neler",
+          "start": 109.981,
+          "end": 110.341
+        },
+        {
+          "text": "yapabiliriz?",
+          "start": 110.411,
+          "end": 111.282
+        },
+        {
+          "text": "Öncelikle",
+          "start": 111.978,
+          "end": 112.57
+        },
+        {
+          "text": "çocuklarımızla",
+          "start": 112.628,
+          "end": 113.464
+        },
+        {
+          "text": "arkadaşlık",
+          "start": 113.546,
+          "end": 114.207
+        },
+        {
+          "text": "ilişkileri",
+          "start": 114.265,
+          "end": 114.799
+        },
+        {
+          "text": "hakkında",
+          "start": 114.846,
+          "end": 115.31
+        },
+        {
+          "text": "konuşalım.",
+          "start": 115.368,
+          "end": 116.146
+        },
+        {
+          "text": "Gününün",
+          "start": 116.425,
+          "end": 116.843
+        },
+        {
+          "text": "nasıl",
+          "start": 116.901,
+          "end": 117.145
+        },
+        {
+          "text": "geçtiğini",
+          "start": 117.179,
+          "end": 117.655
+        },
+        {
+          "text": "sorarken",
+          "start": 117.702,
+          "end": 118.282
+        },
+        {
+          "text": "yalnızca",
+          "start": 118.375,
+          "end": 118.816
+        },
+        {
+          "text": "ne",
+          "start": 118.886,
+          "end": 118.979
+        },
+        {
+          "text": "yaptığını",
+          "start": 119.002,
+          "end": 119.49
+        },
+        {
+          "text": "değil,",
+          "start": 119.56,
+          "end": 119.954
+        },
+        {
+          "text": "arkadaşlarıyla",
+          "start": 120.163,
+          "end": 120.999
+        },
+        {
+          "text": "nasıl",
+          "start": 121.057,
+          "end": 121.371
+        },
+        {
+          "text": "hissettiğini",
+          "start": 121.417,
+          "end": 122.067
+        },
+        {
+          "text": "de",
+          "start": 122.114,
+          "end": 122.195
+        },
+        {
+          "text": "merak",
+          "start": 122.253,
+          "end": 122.613
+        },
+        {
+          "text": "edelim.",
+          "start": 122.694,
+          "end": 123.182
+        },
+        {
+          "text": "Bugün",
+          "start": 123.46,
+          "end": 123.786
+        },
+        {
+          "text": "bir",
+          "start": 123.832,
+          "end": 123.96
+        },
+        {
+          "text": "arkadaşına",
+          "start": 123.995,
+          "end": 124.552
+        },
+        {
+          "text": "yardım",
+          "start": 124.61,
+          "end": 124.97
+        },
+        {
+          "text": "ettin",
+          "start": 125.04,
+          "end": 125.342
+        },
+        {
+          "text": "mi?",
+          "start": 125.411,
+          "end": 125.69
+        },
+        {
+          "text": "Bir",
+          "start": 126.073,
+          "end": 126.236
+        },
+        {
+          "text": "arkadaşın",
+          "start": 126.282,
+          "end": 126.793
+        },
+        {
+          "text": "seni",
+          "start": 126.863,
+          "end": 127.06
+        },
+        {
+          "text": "üzdüğünde",
+          "start": 127.141,
+          "end": 127.582
+        },
+        {
+          "text": "ne",
+          "start": 127.699,
+          "end": 127.78
+        },
+        {
+          "text": "yaptın?",
+          "start": 127.838,
+          "end": 128.465
+        },
+        {
+          "text": "Sınıfında",
+          "start": 128.639,
+          "end": 129.196
+        },
+        {
+          "text": "oyuna",
+          "start": 129.266,
+          "end": 129.545
+        },
+        {
+          "text": "katılmakta",
+          "start": 129.591,
+          "end": 130.16
+        },
+        {
+          "text": "zorlanan",
+          "start": 130.206,
+          "end": 130.694
+        },
+        {
+          "text": "biri",
+          "start": 130.752,
+          "end": 130.938
+        },
+        {
+          "text": "var",
+          "start": 130.973,
+          "end": 131.193
+        },
+        {
+          "text": "mı?",
+          "start": 131.286,
+          "end": 131.541
+        },
+        {
+          "text": "gibi",
+          "start": 131.82,
+          "end": 132.064
+        },
+        {
+          "text": "sorularla",
+          "start": 132.11,
+          "end": 132.784
+        },
+        {
+          "text": "empati",
+          "start": 133.028,
+          "end": 133.446
+        },
+        {
+          "text": "becerisini",
+          "start": 133.492,
+          "end": 134.084
+        },
+        {
+          "text": "destekleyebiliriz.",
+          "start": 134.142,
+          "end": 135.628
+        }
+      ]
+    },
+    {
+      "id": "veliler_2",
+      "chapter": "Veliler Neler Yapabilir?",
+      "text": "Çocuğumuz bir arkadaşından şikâyet ettiğinde hemen taraf tutmak veya diğer çocuğu suçlamak yerine olayı anlamaya çalışalım. Onun duygularını kabul ederken başkalarının duygularını da fark etmesine yardımcı olalım. Unutmayalım, nezaket zorla kazandırılan bir davranış değil; günlük yaşamda tekrar edilerek gelişen bir beceridir.",
+      "start": 136.51,
+      "end": 158.897,
+      "duration": 22.387,
+      "words": [
+        {
+          "text": "Çocuğumuz",
+          "start": 136.51,
+          "end": 137.056
+        },
+        {
+          "text": "bir",
+          "start": 137.114,
+          "end": 137.253
+        },
+        {
+          "text": "arkadaşından",
+          "start": 137.276,
+          "end": 137.996
+        },
+        {
+          "text": "şikâyet",
+          "start": 138.077,
+          "end": 138.577
+        },
+        {
+          "text": "ettiğinde",
+          "start": 138.658,
+          "end": 139.157
+        },
+        {
+          "text": "hemen",
+          "start": 139.227,
+          "end": 139.517
+        },
+        {
+          "text": "taraf",
+          "start": 139.587,
+          "end": 139.877
+        },
+        {
+          "text": "tutmak",
+          "start": 139.923,
+          "end": 140.376
+        },
+        {
+          "text": "veya",
+          "start": 140.62,
+          "end": 140.91
+        },
+        {
+          "text": "diğer",
+          "start": 140.991,
+          "end": 141.258
+        },
+        {
+          "text": "çocuğu",
+          "start": 141.317,
+          "end": 141.642
+        },
+        {
+          "text": "suçlamak",
+          "start": 141.7,
+          "end": 142.234
+        },
+        {
+          "text": "yerine",
+          "start": 142.35,
+          "end": 142.756
+        },
+        {
+          "text": "olayı",
+          "start": 142.965,
+          "end": 143.313
+        },
+        {
+          "text": "anlamaya",
+          "start": 143.348,
+          "end": 143.813
+        },
+        {
+          "text": "çalışalım.",
+          "start": 143.871,
+          "end": 144.625
+        },
+        {
+          "text": "Onun",
+          "start": 145.009,
+          "end": 145.287
+        },
+        {
+          "text": "duygularını",
+          "start": 145.334,
+          "end": 145.868
+        },
+        {
+          "text": "kabul",
+          "start": 145.914,
+          "end": 146.193
+        },
+        {
+          "text": "ederken",
+          "start": 146.251,
+          "end": 146.854
+        },
+        {
+          "text": "başkalarının",
+          "start": 147.098,
+          "end": 147.83
+        },
+        {
+          "text": "duygularını",
+          "start": 147.876,
+          "end": 148.445
+        },
+        {
+          "text": "da",
+          "start": 148.503,
+          "end": 148.573
+        },
+        {
+          "text": "fark",
+          "start": 148.631,
+          "end": 148.886
+        },
+        {
+          "text": "etmesine",
+          "start": 148.944,
+          "end": 149.42
+        },
+        {
+          "text": "yardımcı",
+          "start": 149.478,
+          "end": 149.989
+        },
+        {
+          "text": "olalım.",
+          "start": 150.036,
+          "end": 150.558
+        },
+        {
+          "text": "Unutmayalım,",
+          "start": 150.999,
+          "end": 151.94
+        },
+        {
+          "text": "nezaket",
+          "start": 152.114,
+          "end": 152.718
+        },
+        {
+          "text": "zorla",
+          "start": 152.776,
+          "end": 153.066
+        },
+        {
+          "text": "kazandırılan",
+          "start": 153.124,
+          "end": 153.797
+        },
+        {
+          "text": "bir",
+          "start": 153.855,
+          "end": 153.983
+        },
+        {
+          "text": "davranış",
+          "start": 154.006,
+          "end": 154.529
+        },
+        {
+          "text": "değil;",
+          "start": 154.61,
+          "end": 154.993
+        },
+        {
+          "text": "günlük",
+          "start": 155.434,
+          "end": 155.783
+        },
+        {
+          "text": "yaşamda",
+          "start": 155.829,
+          "end": 156.282
+        },
+        {
+          "text": "tekrar",
+          "start": 156.34,
+          "end": 156.758
+        },
+        {
+          "text": "edilerek",
+          "start": 156.816,
+          "end": 157.245
+        },
+        {
+          "text": "gelişen",
+          "start": 157.304,
+          "end": 157.756
+        },
+        {
+          "text": "bir",
+          "start": 157.826,
+          "end": 157.954
+        },
+        {
+          "text": "beceridir.",
+          "start": 157.989,
+          "end": 158.848
+        }
+      ]
+    },
+    {
+      "id": "kapanis_1",
+      "chapter": "Kapanış",
+      "text": "Sevgili veliler, çocuklarımıza güçlü olmayı öğretirken nazik olmayı, kendilerini savunmayı öğretirken başkalarının sınırlarına saygı duymayı da öğretmeliyiz. Çünkü nezaket zayıflık değildir. Aksine, güçlü sosyal ilişkilerin ve sağlıklı bir okul ikliminin temelidir.",
+      "start": 160.097,
+      "end": 179.166,
+      "duration": 19.069,
+      "words": [
+        {
+          "text": "Sevgili",
+          "start": 160.097,
+          "end": 160.561
+        },
+        {
+          "text": "veliler,",
+          "start": 160.608,
+          "end": 161.281
+        },
+        {
+          "text": "çocuklarımıza",
+          "start": 161.455,
+          "end": 162.187
+        },
+        {
+          "text": "güçlü",
+          "start": 162.245,
+          "end": 162.593
+        },
+        {
+          "text": "olmayı",
+          "start": 162.616,
+          "end": 162.941
+        },
+        {
+          "text": "öğretirken",
+          "start": 162.976,
+          "end": 163.661
+        },
+        {
+          "text": "nazik",
+          "start": 163.87,
+          "end": 164.335
+        },
+        {
+          "text": "olmayı,",
+          "start": 164.428,
+          "end": 165.031
+        },
+        {
+          "text": "kendilerini",
+          "start": 165.24,
+          "end": 165.867
+        },
+        {
+          "text": "savunmayı",
+          "start": 165.914,
+          "end": 166.448
+        },
+        {
+          "text": "öğretirken",
+          "start": 166.482,
+          "end": 167.318
+        },
+        {
+          "text": "başkalarının",
+          "start": 167.562,
+          "end": 168.247
+        },
+        {
+          "text": "sınırlarına",
+          "start": 168.305,
+          "end": 168.851
+        },
+        {
+          "text": "saygı",
+          "start": 168.909,
+          "end": 169.246
+        },
+        {
+          "text": "duymayı",
+          "start": 169.292,
+          "end": 169.687
+        },
+        {
+          "text": "da",
+          "start": 169.71,
+          "end": 169.815
+        },
+        {
+          "text": "öğretmeliyiz.",
+          "start": 169.884,
+          "end": 170.917
+        },
+        {
+          "text": "Çünkü",
+          "start": 171.092,
+          "end": 171.428
+        },
+        {
+          "text": "nezaket",
+          "start": 171.486,
+          "end": 172.02
+        },
+        {
+          "text": "zayıflık",
+          "start": 172.102,
+          "end": 172.566
+        },
+        {
+          "text": "değildir.",
+          "start": 172.647,
+          "end": 173.344
+        },
+        {
+          "text": "Aksine,",
+          "start": 173.669,
+          "end": 174.4
+        },
+        {
+          "text": "güçlü",
+          "start": 174.575,
+          "end": 174.911
+        },
+        {
+          "text": "sosyal",
+          "start": 174.969,
+          "end": 175.364
+        },
+        {
+          "text": "ilişkilerin",
+          "start": 175.422,
+          "end": 176.119
+        },
+        {
+          "text": "ve",
+          "start": 176.328,
+          "end": 176.455
+        },
+        {
+          "text": "sağlıklı",
+          "start": 176.525,
+          "end": 177.048
+        },
+        {
+          "text": "bir",
+          "start": 177.094,
+          "end": 177.21
+        },
+        {
+          "text": "okul",
+          "start": 177.28,
+          "end": 177.582
+        },
+        {
+          "text": "ikliminin",
+          "start": 177.64,
+          "end": 178.092
+        },
+        {
+          "text": "temelidir.",
+          "start": 178.162,
+          "end": 179.137
+        }
+      ]
+    },
+    {
+      "id": "kapanis_2",
+      "chapter": "Kapanış",
+      "text": "Bazen bir çocuğun gününü değiştiren şey büyük bir davranış değil, küçük bir nezakettir. Bir selam, bir teşekkür, oyuna davet eden bir arkadaş ya da Üzülme, birlikte oynayabiliriz diyen bir ses… Unutmayalım: Nezaket öğrenilir, modellenir ve paylaştıkça çoğalır. Çocuklarımıza bırakabileceğimiz en güzel miraslardan biri, birbirlerine iyi davranmayı öğrenmeleridir.",
+      "start": 180.016,
+      "end": 207.131,
+      "duration": 27.115,
+      "words": [
+        {
+          "text": "Bazen",
+          "start": 180.016,
+          "end": 180.504
+        },
+        {
+          "text": "bir",
+          "start": 180.573,
+          "end": 180.678
+        },
+        {
+          "text": "çocuğun",
+          "start": 180.736,
+          "end": 181.096
+        },
+        {
+          "text": "gününü",
+          "start": 181.154,
+          "end": 181.467
+        },
+        {
+          "text": "değiştiren",
+          "start": 181.525,
+          "end": 182.083
+        },
+        {
+          "text": "şey",
+          "start": 182.175,
+          "end": 182.35
+        },
+        {
+          "text": "büyük",
+          "start": 182.408,
+          "end": 182.663
+        },
+        {
+          "text": "bir",
+          "start": 182.721,
+          "end": 182.849
+        },
+        {
+          "text": "davranış",
+          "start": 182.907,
+          "end": 183.395
+        },
+        {
+          "text": "değil,",
+          "start": 183.511,
+          "end": 183.929
+        },
+        {
+          "text": "küçük",
+          "start": 184.079,
+          "end": 184.393
+        },
+        {
+          "text": "bir",
+          "start": 184.439,
+          "end": 184.567
+        },
+        {
+          "text": "nezakettir.",
+          "start": 184.637,
+          "end": 185.612
+        },
+        {
+          "text": "Bir",
+          "start": 185.891,
+          "end": 186.088
+        },
+        {
+          "text": "selam,",
+          "start": 186.158,
+          "end": 186.738
+        },
+        {
+          "text": "bir",
+          "start": 186.912,
+          "end": 187.098
+        },
+        {
+          "text": "teşekkür,",
+          "start": 187.168,
+          "end": 187.98
+        },
+        {
+          "text": "oyuna",
+          "start": 188.189,
+          "end": 188.491
+        },
+        {
+          "text": "davet",
+          "start": 188.538,
+          "end": 188.863
+        },
+        {
+          "text": "eden",
+          "start": 188.921,
+          "end": 189.13
+        },
+        {
+          "text": "bir",
+          "start": 189.199,
+          "end": 189.339
+        },
+        {
+          "text": "arkadaş",
+          "start": 189.42,
+          "end": 189.977
+        },
+        {
+          "text": "ya",
+          "start": 190.024,
+          "end": 190.082
+        },
+        {
+          "text": "da",
+          "start": 190.128,
+          "end": 190.21
+        },
+        {
+          "text": "Üzülme,",
+          "start": 190.268,
+          "end": 190.941
+        },
+        {
+          "text": "birlikte",
+          "start": 191.057,
+          "end": 191.487
+        },
+        {
+          "text": "oynayabiliriz",
+          "start": 191.556,
+          "end": 192.288
+        },
+        {
+          "text": "diyen",
+          "start": 192.357,
+          "end": 192.648
+        },
+        {
+          "text": "bir",
+          "start": 192.717,
+          "end": 192.857
+        },
+        {
+          "text": "ses…",
+          "start": 192.95,
+          "end": 193.6
+        },
+        {
+          "text": "Unutmayalım:",
+          "start": 193.878,
+          "end": 194.865
+        },
+        {
+          "text": "Nezaket",
+          "start": 195.039,
+          "end": 195.643
+        },
+        {
+          "text": "öğrenilir,",
+          "start": 195.724,
+          "end": 196.491
+        },
+        {
+          "text": "modellenir",
+          "start": 196.665,
+          "end": 197.431
+        },
+        {
+          "text": "ve",
+          "start": 197.64,
+          "end": 197.768
+        },
+        {
+          "text": "paylaştıkça",
+          "start": 197.826,
+          "end": 198.592
+        },
+        {
+          "text": "çoğalır.",
+          "start": 198.662,
+          "end": 199.323
+        },
+        {
+          "text": "Çocuklarımıza",
+          "start": 200.02,
+          "end": 200.763
+        },
+        {
+          "text": "bırakabileceğimiz",
+          "start": 200.81,
+          "end": 201.692
+        },
+        {
+          "text": "en",
+          "start": 201.843,
+          "end": 202.017
+        },
+        {
+          "text": "güzel",
+          "start": 202.075,
+          "end": 202.412
+        },
+        {
+          "text": "miraslardan",
+          "start": 202.481,
+          "end": 203.306
+        },
+        {
+          "text": "biri,",
+          "start": 203.375,
+          "end": 203.84
+        },
+        {
+          "text": "birbirlerine",
+          "start": 203.991,
+          "end": 204.664
+        },
+        {
+          "text": "iyi",
+          "start": 204.745,
+          "end": 204.885
+        },
+        {
+          "text": "davranmayı",
+          "start": 204.954,
+          "end": 205.639
+        },
+        {
+          "text": "öğrenmeleridir.",
+          "start": 205.767,
+          "end": 207.091
+        }
+      ]
+    }
+  ]
+}
